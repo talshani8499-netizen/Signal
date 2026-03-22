@@ -22,15 +22,7 @@ export default function Layout() {
           </Link>
 
           <nav className="flex items-center gap-6">
-            {(location.pathname === '/' || location.pathname === '/v2') && (
-              <Link 
-                to={location.pathname === '/' ? '/v2' : '/'} 
-                className="text-xs font-bold uppercase tracking-wider bg-lilac/20 text-lilac-dark px-3 py-1.5 rounded-full hover:bg-lilac/30 transition-colors border border-lilac/30"
-              >
-                {location.pathname === '/' ? 'View V2' : 'View V1'}
-              </Link>
-            )}
-            <Link 
+            <Link
               to="/dashboard" 
               className={`text-sm font-medium transition-colors ${location.pathname === '/dashboard' ? 'text-ink' : 'text-ink-light hover:text-ink'}`}
             >

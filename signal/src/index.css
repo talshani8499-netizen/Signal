@@ -19,6 +19,14 @@
   --color-lilac-hover: #D8B4FE;
   --color-lilac-dark: #A855F7;
   --color-dark-bg: #0A0A0A;
+  --color-green: #34D399;
+  --color-green-dark: #10B981;
+  --color-red: #F87171;
+  --color-red-dark: #EF4444;
+  --color-amber: #FBBF24;
+  --color-amber-dark: #F59E0B;
+  --color-blue: #60A5FA;
+  --color-blue-dark: #3B82F6;
 }
 
 body {
