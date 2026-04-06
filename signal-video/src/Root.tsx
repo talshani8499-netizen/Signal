@@ -1,73 +1,61 @@
-import React from "react";
-import { Composition, Folder } from "remotion";
-import Video from "./Video";
-import Scene1_GreatNoise from "./scenes/Scene1_GreatNoise";
-import Scene2_ShotInDark from "./scenes/Scene2_ShotInDark";
-import Scene3_BirthOfSignal from "./scenes/Scene3_BirthOfSignal";
-import Scene4_Blueprint from "./scenes/Scene4_Blueprint";
-import Scene5_CreatorsEdge from "./scenes/Scene5_CreatorsEdge";
-import Scene6_LogoReveal from "./scenes/Scene6_LogoReveal";
-import { SCENES, TOTAL_DURATION, FPS, WIDTH, HEIGHT } from "./utils/timing";
+import React from 'react';
+import { Composition, Folder } from 'remotion';
+import SignalAd from './SignalAd';
+import { Beat1_Flood } from './beats/Beat1_Flood';
+import { Beat2_Scan } from './beats/Beat2_Scan';
+import { Beat3_Reveal } from './beats/Beat3_Reveal';
+import { Beat4_CTA } from './beats/Beat4_CTA';
+import { FPS, WIDTH, HEIGHT, TOTAL_DURATION, BEATS } from './utils/timing';
+import { loadFont as loadInter } from '@remotion/google-fonts/Inter';
+import { loadFont as loadJetBrains } from '@remotion/google-fonts/JetBrainsMono';
+
+// Load fonts with required weights
+loadInter('normal', { weights: ['400', '500', '600', '700', '800'], subsets: ['latin'] });
+loadJetBrains('normal', { weights: ['400'], subsets: ['latin'] });
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* Full 60-second video */}
+      {/* Full 30-second ad */}
       <Composition
-        id="SignalDocumentary"
-        component={Video}
+        id="SignalAd"
+        component={SignalAd}
         durationInFrames={TOTAL_DURATION}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
       />
 
-      {/* Individual scenes for preview/testing */}
-      <Folder name="Scenes">
+      {/* Individual beats for preview */}
+      <Folder name="Beats">
         <Composition
-          id="Scene1_GreatNoise"
-          component={Scene1_GreatNoise}
-          durationInFrames={SCENES.scene1.duration}
+          id="Beat1_Flood"
+          component={Beat1_Flood}
+          durationInFrames={BEATS.flood.duration}
           fps={FPS}
           width={WIDTH}
           height={HEIGHT}
         />
         <Composition
-          id="Scene2_ShotInDark"
-          component={Scene2_ShotInDark}
-          durationInFrames={SCENES.scene2.duration}
+          id="Beat2_Scan"
+          component={Beat2_Scan}
+          durationInFrames={BEATS.scan.duration}
           fps={FPS}
           width={WIDTH}
           height={HEIGHT}
         />
         <Composition
-          id="Scene3_BirthOfSignal"
-          component={Scene3_BirthOfSignal}
-          durationInFrames={SCENES.scene3.duration}
+          id="Beat3_Reveal"
+          component={Beat3_Reveal}
+          durationInFrames={BEATS.reveal.duration}
           fps={FPS}
           width={WIDTH}
           height={HEIGHT}
         />
         <Composition
-          id="Scene4_Blueprint"
-          component={Scene4_Blueprint}
-          durationInFrames={SCENES.scene4.duration}
-          fps={FPS}
-          width={WIDTH}
-          height={HEIGHT}
-        />
-        <Composition
-          id="Scene5_CreatorsEdge"
-          component={Scene5_CreatorsEdge}
-          durationInFrames={SCENES.scene5.duration}
-          fps={FPS}
-          width={WIDTH}
-          height={HEIGHT}
-        />
-        <Composition
-          id="Scene6_LogoReveal"
-          component={Scene6_LogoReveal}
-          durationInFrames={SCENES.scene6.duration}
+          id="Beat4_CTA"
+          component={Beat4_CTA}
+          durationInFrames={BEATS.cta.duration}
           fps={FPS}
           width={WIDTH}
           height={HEIGHT}
