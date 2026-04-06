@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, staticFile } from 'remotion';
+import { AbsoluteFill, Sequence, interpolate, staticFile } from 'remotion';
 import { Audio } from '@remotion/media';
 import { Beat1_Flood } from './beats/Beat1_Flood';
 import { Beat2_Scan } from './beats/Beat2_Scan';
@@ -13,8 +13,6 @@ const SFX_CLICK = 'https://remotion.media/mouse-click.wav';
 const SFX_BOOM = 'https://remotion.media/vine-boom.wav';
 
 const SignalAd: React.FC = () => {
-  const frame = useCurrentFrame();
-
   // Music volume: fade out in last 50 frames (850-900)
   const musicVolume = (f: number) => {
     return interpolate(f, [800, 850], [0.4, 0], {
