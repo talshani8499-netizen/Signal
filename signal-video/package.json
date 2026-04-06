@@ -1,0 +1,34 @@
+{
+  "name": "signal-video",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx remotion studio",
+    "build": "npx remotion render SignalAd out/signal-ad.mp4 --codec h264 --crf 18",
+    "preview": "npx remotion preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@remotion/animation-utils": "^4.0.446",
+    "@remotion/bundler": "^4.0.446",
+    "@remotion/cli": "^4.0.446",
+    "@remotion/google-fonts": "^4.0.446",
+    "@remotion/media": "^4.0.446",
+    "@remotion/noise": "^4.0.446",
+    "@remotion/paths": "^4.0.446",
+    "@remotion/renderer": "^4.0.446",
+    "@remotion/sfx": "^4.0.446",
+    "@remotion/transitions": "^4.0.446",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "remotion": "^4.0.446"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^6.0.2"
+  }
+}
