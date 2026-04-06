@@ -29,7 +29,7 @@ export const RemotionRoot: React.FC = () => {
       {/* Individual beats for preview */}
       <Folder name="Beats">
         <Composition
-          id="Beat1_Flood"
+          id="Beat1-Flood"
           component={Beat1_Flood}
           durationInFrames={BEATS.flood.duration}
           fps={FPS}
@@ -37,7 +37,7 @@ export const RemotionRoot: React.FC = () => {
           height={HEIGHT}
         />
         <Composition
-          id="Beat2_Scan"
+          id="Beat2-Scan"
           component={Beat2_Scan}
           durationInFrames={BEATS.scan.duration}
           fps={FPS}
@@ -45,7 +45,7 @@ export const RemotionRoot: React.FC = () => {
           height={HEIGHT}
         />
         <Composition
-          id="Beat3_Reveal"
+          id="Beat3-Reveal"
           component={Beat3_Reveal}
           durationInFrames={BEATS.reveal.duration}
           fps={FPS}
@@ -53,7 +53,7 @@ export const RemotionRoot: React.FC = () => {
           height={HEIGHT}
         />
         <Composition
-          id="Beat4_CTA"
+          id="Beat4-CTA"
           component={Beat4_CTA}
           durationInFrames={BEATS.cta.duration}
           fps={FPS}
