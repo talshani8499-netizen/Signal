@@ -1,60 +1,80 @@
 import React from 'react';
-import { useCurrentFrame, interpolate } from 'remotion';
+import { useCurrentFrame, useVideoConfig, spring, interpolate } from 'remotion';
 import { evolvePath } from '@remotion/paths';
-import { WAVE_SCAN_PATH, WAVE_STROKE_WIDTH } from '../utils/wavePath';
+import { WAVE_PATH } from '../utils/colors';
 
 interface WaveScanProps {
-  readonly drawStartFrame: number;
-  readonly drawEndFrame: number;
+  readonly appearFrame: number;
+  readonly drawDuration?: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly strokeWidth?: number;
 }
 
 export const WaveScan: React.FC<WaveScanProps> = ({
-  drawStartFrame,
-  drawEndFrame,
+  appearFrame,
+  drawDuration = 30,
+  width = 600,
+  height = 200,
+  strokeWidth = 8,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
-  const progress = interpolate(frame, [drawStartFrame, drawEndFrame], [0, 1], {
+  const localFrame = frame - appearFrame;
+  if (localFrame < 0) return null;
+
+  const drawProgress = interpolate(localFrame, [0, drawDuration], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  if (frame < drawStartFrame) return null;
+  const enterSpring = spring({
+    frame: localFrame,
+    fps,
+    config: { damping: 12, stiffness: 160 },
+  });
 
-  const evolved = evolvePath(progress, WAVE_SCAN_PATH);
+  const opacity = interpolate(enterSpring, [0, 1], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const evolved = evolvePath(drawProgress, WAVE_PATH);
 
   return (
-    <svg
-      width={1080}
-      height={1920}
-      viewBox="0 0 1080 1920"
-      style={{ position: 'absolute', top: 0, left: 0 }}
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        opacity,
+      }}
     >
-      <defs>
-        <linearGradient id="waveGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stopColor="#8b5cf6" />
-          <stop offset="30%" stopColor="#d946ef" />
-          <stop offset="70%" stopColor="#f97316" />
-          <stop offset="100%" stopColor="#3b82f6" />
-        </linearGradient>
-        <filter id="waveGlow">
-          <feGaussianBlur stdDeviation="6" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      <path
-        d={evolved.d}
-        stroke="url(#waveGrad)"
-        strokeWidth={WAVE_STROKE_WIDTH}
-        strokeLinecap="round"
-        fill="none"
-        strokeDasharray={evolved.strokeDasharray}
-        strokeDashoffset={evolved.strokeDashoffset}
-        filter="url(#waveGlow)"
-      />
-    </svg>
+      <svg
+        viewBox="0 0 100 100"
+        width={width}
+        height={height}
+        style={{ overflow: 'visible' }}
+      >
+        <defs>
+          <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#8b5cf6" />
+            <stop offset="33%" stopColor="#d946ef" />
+            <stop offset="66%" stopColor="#f97316" />
+            <stop offset="100%" stopColor="#3b82f6" />
+          </linearGradient>
+        </defs>
+        <path
+          d={WAVE_PATH}
+          fill="none"
+          stroke="url(#waveGrad)"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeDasharray={evolved.strokeDasharray}
+          strokeDashoffset={evolved.strokeDashoffset}
+        />
+      </svg>
+    </div>
   );
 };

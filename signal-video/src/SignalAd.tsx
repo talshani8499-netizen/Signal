@@ -1,80 +1,96 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, interpolate, staticFile } from 'remotion';
+import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from 'remotion';
 import { Audio } from '@remotion/media';
-import { Beat1_Flood } from './beats/Beat1_Flood';
-import { Beat2_Scan } from './beats/Beat2_Scan';
-import { Beat3_Reveal } from './beats/Beat3_Reveal';
-import { Beat4_CTA } from './beats/Beat4_CTA';
-import { BEATS, FPS } from './utils/timing';
+import { staticFile } from 'remotion';
+import { Beat1Hook } from './beats/Beat1-Hook';
+import { Beat2Numbers } from './beats/Beat2-Numbers';
+import { Beat3Signal } from './beats/Beat3-Signal';
+import { Beat4Promise } from './beats/Beat4-Promise';
+import { Beat5CTA } from './beats/Beat5-CTA';
+import { BEATS, TOTAL_DURATION } from './utils/timing';
+import { COLORS } from './utils/colors';
 
-// SFX URLs from @remotion/sfx
-const SFX_WHOOSH = 'https://remotion.media/whoosh.wav';
-const SFX_CLICK = 'https://remotion.media/mouse-click.wav';
-const SFX_BOOM = 'https://remotion.media/vine-boom.wav';
+export const SignalAd: React.FC = () => {
+  const frame = useCurrentFrame();
 
-const SignalAd: React.FC = () => {
-  // Music volume: fade out in last 50 frames (850-900)
-  const musicVolume = (f: number) => {
-    return interpolate(f, [800, 850], [0.4, 0], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
-  };
+  // Music volume: 0.35 base, fade out last 50 frames
+  const musicVolume = interpolate(
+    frame,
+    [0, 10, TOTAL_DURATION - 50, TOTAL_DURATION],
+    [0, 0.35, 0.35, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
 
   return (
-    <AbsoluteFill style={{ background: '#0A0A0A' }}>
-      {/* === VISUAL LAYERS === */}
-
-      <Sequence from={BEATS.flood.from} durationInFrames={BEATS.flood.duration} premountFor={30}>
-        <Beat1_Flood />
+    <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
+      {/* Beat 1: Hook */}
+      <Sequence
+        from={BEATS.hook.from}
+        durationInFrames={BEATS.hook.duration}
+        premountFor={30}
+      >
+        <AbsoluteFill>
+          <Beat1Hook />
+        </AbsoluteFill>
       </Sequence>
 
-      <Sequence from={BEATS.scan.from} durationInFrames={BEATS.scan.duration} premountFor={30}>
-        <Beat2_Scan />
+      {/* Beat 2: Numbers */}
+      <Sequence
+        from={BEATS.numbers.from}
+        durationInFrames={BEATS.numbers.duration}
+        premountFor={30}
+      >
+        <AbsoluteFill>
+          <Beat2Numbers />
+        </AbsoluteFill>
       </Sequence>
 
-      <Sequence from={BEATS.reveal.from} durationInFrames={BEATS.reveal.duration} premountFor={30}>
-        <Beat3_Reveal />
+      {/* Beat 3: Signal Moment */}
+      <Sequence
+        from={BEATS.signal.from}
+        durationInFrames={BEATS.signal.duration}
+        premountFor={30}
+      >
+        <AbsoluteFill>
+          <Beat3Signal />
+        </AbsoluteFill>
       </Sequence>
 
-      <Sequence from={BEATS.cta.from} durationInFrames={BEATS.cta.duration} premountFor={30}>
-        <Beat4_CTA />
+      {/* Beat 4: Promise */}
+      <Sequence
+        from={BEATS.promise.from}
+        durationInFrames={BEATS.promise.duration}
+        premountFor={30}
+      >
+        <AbsoluteFill>
+          <Beat4Promise />
+        </AbsoluteFill>
       </Sequence>
 
-      {/* === AUDIO LAYERS === */}
+      {/* Beat 5: CTA */}
+      <Sequence
+        from={BEATS.cta.from}
+        durationInFrames={BEATS.cta.duration}
+        premountFor={30}
+      >
+        <AbsoluteFill>
+          <Beat5CTA />
+        </AbsoluteFill>
+      </Sequence>
 
-      {/* Background music — full duration with fade out */}
+      {/* Music track */}
       <Audio
         src={staticFile('audio/music.mp3')}
         volume={musicVolume}
-        trimBefore={0}
-        trimAfter={900 / FPS}
       />
 
       {/* Voiceover */}
-      <Audio
-        src={staticFile('audio/voiceover.mp3')}
-        volume={1}
-      />
-
-      {/* SFX: Whoosh on wave scan start (frame 155) */}
-      <Sequence from={155} durationInFrames={30}>
-        <Audio src={SFX_WHOOSH} volume={0.5} />
+      <Sequence from={BEATS.numbers.from}>
+        <Audio
+          src={staticFile('audio/voiceover.mp3')}
+          volume={1}
+        />
       </Sequence>
-
-      {/* SFX: Sub-bass hit when center image lands (frame 210) */}
-      <Sequence from={210} durationInFrames={60}>
-        <Audio src={SFX_BOOM} volume={0.6} />
-      </Sequence>
-
-      {/* SFX: Badge click sounds in Beat 3 */}
-      {[375, 383, 391, 399, 510, 518, 526, 534].map((f) => (
-        <Sequence key={f} from={f} durationInFrames={15}>
-          <Audio src={SFX_CLICK} volume={0.2} />
-        </Sequence>
-      ))}
     </AbsoluteFill>
   );
 };
-
-export default SignalAd;
