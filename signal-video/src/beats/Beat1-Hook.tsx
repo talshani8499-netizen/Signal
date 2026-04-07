@@ -1,134 +1,126 @@
 import React from 'react';
-import {
-  useCurrentFrame,
-  interpolate,
-} from 'remotion';
-import { Video } from '@remotion/media';
-import { staticFile } from 'remotion';
-import { SlamText } from '../components/SlamText';
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
+import { noise2D } from '@remotion/noise';
 import { COLORS } from '../utils/colors';
+import { THUMBNAILS } from '../utils/timing';
+import { FloatingOrb } from '../components/FloatingOrb';
+import { CreatorScoreCard } from '../components/CreatorScoreCard';
+import { KPICard } from '../components/KPICard';
 
-export const Beat1Hook: React.FC = () => {
+const BACKGROUND_THUMBS = [
+  { file: THUMBNAILS[0], startX: 150, startY: 300, seed: 'thumb-a' },
+  { file: THUMBNAILS[4], startX: 800, startY: 1200, seed: 'thumb-b' },
+  { file: THUMBNAILS[9], startX: 500, startY: 1600, seed: 'thumb-c' },
+];
+
+interface KPIItem {
+  value: string;
+  label: string;
+  valueColor?: string;
+}
+
+const KPI_DATA: readonly KPIItem[] = [
+  { value: '23', label: 'Analyses' },
+  { value: 'Top 12%', label: 'Niche Rank' },
+  { value: '3.2x', label: 'Match Rate' },
+  { value: '+8', label: 'This Month', valueColor: COLORS.winGreen },
+];
+
+export function Beat1Hook() {
   const frame = useCurrentFrame();
 
-  // Background reel video - tilted phone mockup
-  const videoOpacity = interpolate(frame, [5, 15], [0, 0.35], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  const videoScale = interpolate(frame, [5, 60], [1.05, 1.15], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  // Shake effect for "ARE DYING" (frames 45-55)
-  const shakeIntensity = interpolate(frame, [45, 48, 55], [0, 6, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const shakeX = Math.sin(frame * 2.5) * shakeIntensity;
-  const shakeY = Math.cos(frame * 3.1) * shakeIntensity;
-
-  // Vignette pulse
-  const vignetteOpacity = interpolate(frame, [45, 55, 70], [0.3, 0.7, 0.4], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
   return (
-    <div
+    <AbsoluteFill
       style={{
-        width: '100%',
-        height: '100%',
-        backgroundColor: COLORS.bg,
-        position: 'relative',
-        overflow: 'hidden',
-        transform: `translate(${shakeX}px, ${shakeY}px)`,
+        backgroundColor: COLORS.warmBg,
+        fontFamily: 'Inter',
       }}
     >
-      {/* Background reel video */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          width: 500,
-          height: 890,
-          transform: `translate(-50%, -50%) rotate(-5deg) scale(${videoScale})`,
-          opacity: videoOpacity,
-          borderRadius: 40,
-          overflow: 'hidden',
-          border: '3px solid rgba(255,255,255,0.1)',
-        }}
-      >
-        <Video
-          src={staticFile('reels/reel-food.mp4')}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          playbackRate={1.5}
-        />
-      </div>
-
-      {/* Dark overlay to ensure text readability */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: `radial-gradient(ellipse at center, rgba(10,10,10,${vignetteOpacity}) 0%, rgba(10,10,10,0.95) 70%)`,
-        }}
+      {/* Floating gradient orbs */}
+      <FloatingOrb
+        seed="orb-1"
+        size={450}
+        color={COLORS.orbLilac}
+        startX={200}
+        startY={400}
+      />
+      <FloatingOrb
+        seed="orb-2"
+        size={350}
+        color={COLORS.orbPurple}
+        startX={800}
+        startY={900}
+      />
+      <FloatingOrb
+        seed="orb-3"
+        size={400}
+        color={COLORS.orbLilac}
+        startX={500}
+        startY={1500}
       />
 
-      {/* Text content */}
+      {/* Background thumbnails — barely visible texture */}
+      {BACKGROUND_THUMBS.map((thumb) => {
+        const driftX = noise2D(thumb.seed + '-x', frame * 0.003, 0) * 20;
+        const driftY = noise2D(thumb.seed + '-y', 0, frame * 0.003) * 15;
+
+        return (
+          <Img
+            key={thumb.seed}
+            src={staticFile(`thumbnails/${thumb.file}`)}
+            style={{
+              position: 'absolute',
+              left: thumb.startX - 100 + driftX,
+              top: thumb.startY - 75 + driftY,
+              width: 200,
+              height: 150,
+              objectFit: 'cover',
+              borderRadius: 12,
+              opacity: 0.08,
+              pointerEvents: 'none',
+            }}
+          />
+        );
+      })}
+
+      {/* Main content — centered vertically */}
       <div
         style={{
           position: 'absolute',
-          inset: 0,
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'center',
-          gap: 10,
-          padding: '0 60px',
+          justifyContent: 'flex-start',
+          paddingTop: '30%',
         }}
       >
-        <SlamText
-          text="YOUR REELS"
-          color={COLORS.white}
-          fontSize={100}
-          appearFrame={8}
-          exitFrame={80}
-        />
-        <SlamText
-          text="ARE DYING"
-          color={COLORS.red}
-          fontSize={110}
-          appearFrame={35}
-          exitFrame={80}
-          style={{ textShadow: '0 0 60px rgba(239, 68, 68, 0.5)' }}
-        />
-      </div>
+        {/* Creator Score Card — hero element */}
+        <CreatorScoreCard appearFrame={5} />
 
-      {/* Bottom flash line */}
-      {frame > 35 && (
+        {/* KPI Cards — 4-column row */}
         <div
           style={{
-            position: 'absolute',
-            bottom: 300,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: interpolate(frame, [35, 50], [0, 600], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            }),
-            height: 3,
-            background: 'linear-gradient(90deg, transparent, #ef4444, transparent)',
-            opacity: interpolate(frame, [35, 50, 75], [0, 0.8, 0], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            }),
+            display: 'flex',
+            gap: 16,
+            marginTop: 40,
+            justifyContent: 'center',
           }}
-        />
-      )}
-    </div>
+        >
+          {KPI_DATA.map((kpi, index) => (
+            <KPICard
+              key={kpi.label}
+              value={kpi.value}
+              label={kpi.label}
+              appearFrame={50 + index * 6}
+              valueColor={kpi.valueColor}
+            />
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
   );
-};
+}
