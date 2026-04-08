@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { PercentileBadge } from '@/src/components/shared/PercentileBadge';
 import type { DashboardAnalysis } from '@/src/data/mockDashboardData';
 
@@ -28,7 +29,7 @@ export function AnalysisCard({ analysis }: AnalysisCardProps) {
           <span className="text-xs text-ink-light">{date}</span>
         </div>
         <span className="text-xs font-medium text-lilac-dark mt-2 inline-flex items-center gap-1">
-          View Results {'\u2192'}
+          View Results <ArrowRight className="w-3 h-3" />
         </span>
       </div>
     </div>

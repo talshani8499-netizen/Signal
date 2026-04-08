@@ -1,5 +1,6 @@
+import { useCallback } from 'react';
 import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   CreditCard,
   Repeat,
@@ -35,7 +36,28 @@ function getInitials(name: string): string {
 }
 
 export function AccountTab() {
-  const { user, isPro } = useUser();
+  const { user, isPro, setUser } = useUser();
+  const navigate = useNavigate();
+
+  const handleAction = useCallback(
+    (label: string) => {
+      switch (label) {
+        case 'Manage subscription':
+          navigate('/#pricing');
+          break;
+        case 'Change niche':
+          alert('Coming soon');
+          break;
+        case 'Sign out':
+          setUser(null);
+          navigate('/');
+          break;
+        default:
+          break;
+      }
+    },
+    [navigate, setUser]
+  );
 
   if (!user) return null;
 
@@ -92,6 +114,7 @@ export function AccountTab() {
               key={action.label}
               type="button"
               disabled={action.comingSoon}
+              onClick={() => handleAction(action.label)}
               className="flex items-center gap-3 w-full px-5 py-4 text-left hover:bg-ink/[0.03] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Icon className="w-5 h-5 text-ink-light shrink-0" />

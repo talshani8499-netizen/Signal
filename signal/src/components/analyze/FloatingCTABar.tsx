@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import { useUser } from '@/src/contexts/UserContext';
 
 export function FloatingCTABar() {
@@ -26,13 +26,14 @@ export function FloatingCTABar() {
             onClick={() => navigate('/ideas')}
             className="w-full max-w-sm bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm"
           >
-            Create New Idea {'\u2192'}
+            Create New Idea <ArrowRight className="w-4 h-4 inline ml-1" />
           </button>
         ) : (
           <button
+            onClick={() => navigate('/ideas')}
             className="w-full max-w-sm bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm"
           >
-            Build My Next Reel {'\u2192'}
+            Build My Next Reel <ArrowRight className="w-4 h-4 inline ml-1" />
           </button>
         )}
       </div>

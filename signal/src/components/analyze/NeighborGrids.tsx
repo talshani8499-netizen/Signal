@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { motion } from 'motion/react';
+import { Trophy, TrendingDown } from 'lucide-react';
 import { NeighborCard } from './NeighborCard';
 import type { NeighborGroup } from '@/src/types/Analysis';
 
@@ -47,7 +48,7 @@ export function NeighborGrids({ neighbors, winnerSimilarity, underperformerSimil
                 : 'text-ink-light'
             }`}
           >
-            {'\u{1F3C6}'} Winners
+            <Trophy className="w-4 h-4 inline mr-1" /> Winners
           </button>
           <button
             onClick={() => setActiveTab('underperformers')}
@@ -57,7 +58,7 @@ export function NeighborGrids({ neighbors, winnerSimilarity, underperformerSimil
                 : 'text-ink-light'
             }`}
           >
-            {'\u{1F4C9}'} Flops
+            <TrendingDown className="w-4 h-4 inline mr-1" /> Flops
           </button>
         </div>
 
@@ -99,7 +100,7 @@ export function NeighborGrids({ neighbors, winnerSimilarity, underperformerSimil
         {/* Winners column */}
         <div>
           <h3 className="text-sm font-semibold text-green-dark mb-3 flex items-center gap-1.5">
-            {'\u{1F3C6}'} Similar Winners
+            <Trophy className="w-4 h-4 inline mr-1" /> Similar Winners
           </h3>
           <div className="space-y-3">
             {neighbors.winners.slice(0, winnersShown).map((n) => (
@@ -119,7 +120,7 @@ export function NeighborGrids({ neighbors, winnerSimilarity, underperformerSimil
         {/* Underperformers column */}
         <div>
           <h3 className="text-sm font-semibold text-red-dark mb-3 flex items-center gap-1.5">
-            {'\u{1F4C9}'} Similar Underperformers
+            <TrendingDown className="w-4 h-4 inline mr-1" /> Similar Underperformers
           </h3>
           <div className="space-y-3">
             {neighbors.underperformers.slice(0, underperformersShown).map((n) => (

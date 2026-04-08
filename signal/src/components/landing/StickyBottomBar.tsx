@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { PRE_LAUNCH } from '@/src/config/featureFlags';
 import { track } from '@/src/lib/analytics';
 
@@ -59,8 +60,9 @@ export function StickyBottomBar() {
             <button
               onClick={handleClick}
               className="w-full bg-ink text-warm-bg py-3.5 rounded-full font-medium text-sm hover:bg-ink/90 transition-colors"
+              aria-label={PRE_LAUNCH ? 'Join Waitlist' : 'Analyze Free'}
             >
-              {PRE_LAUNCH ? 'Join Waitlist \u2192' : 'Analyze Free \u2192'}
+              {PRE_LAUNCH ? <>Join Waitlist <ArrowRight className="w-4 h-4 inline ml-1" /></> : <>Analyze Free <ArrowRight className="w-4 h-4 inline ml-1" /></>}
             </button>
           </div>
         </motion.div>

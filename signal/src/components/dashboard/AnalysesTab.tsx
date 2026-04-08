@@ -1,23 +1,32 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { ArrowUpDown, Clapperboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PercentileBadge } from '@/src/components/shared/PercentileBadge';
-import { mockRecentAnalyses } from '@/src/data/mockDashboardData';
+import { mockAnalysesHistory } from '@/src/data/mockDashboardData';
 import type { DashboardAnalysis } from '@/src/data/mockDashboardData';
 
 type FilterValue = 'all' | 'winning' | 'average' | 'needs-work';
+type SortValue = 'newest' | 'oldest' | 'best' | 'worst';
 
 const filters: readonly { readonly value: FilterValue; readonly label: string }[] = [
   { value: 'all', label: 'All' },
-  { value: 'winning', label: 'Winning (Top 20%)' },
-  { value: 'average', label: 'Average' },
-  { value: 'needs-work', label: 'Needs Work' },
+  { value: 'winning', label: 'Winning (>75th)' },
+  { value: 'average', label: 'Average (25-75th)' },
+  { value: 'needs-work', label: 'Needs Work (<25th)' },
+];
+
+const sortOptions: readonly { readonly value: SortValue; readonly label: string }[] = [
+  { value: 'newest', label: 'Newest' },
+  { value: 'oldest', label: 'Oldest' },
+  { value: 'best', label: 'Best Score' },
+  { value: 'worst', label: 'Worst Score' },
 ];
 
 function getFilterCategory(percentile: number): FilterValue {
-  if (percentile >= 80) return 'winning';
-  if (percentile >= 40) return 'average';
+  if (percentile > 75) return 'winning';
+  if (percentile >= 25) return 'average';
   return 'needs-work';
 }
 
@@ -27,6 +36,25 @@ function filterAnalyses(
 ): readonly DashboardAnalysis[] {
   if (filter === 'all') return analyses;
   return analyses.filter((a) => getFilterCategory(a.percentile) === filter);
+}
+
+function sortAnalyses(
+  analyses: readonly DashboardAnalysis[],
+  sort: SortValue
+): readonly DashboardAnalysis[] {
+  const sorted = [...analyses];
+  switch (sort) {
+    case 'newest':
+      return sorted;
+    case 'oldest':
+      return sorted.reverse();
+    case 'best':
+      return sorted.sort((a, b) => b.percentile - a.percentile);
+    case 'worst':
+      return sorted.sort((a, b) => a.percentile - b.percentile);
+    default:
+      return sorted;
+  }
 }
 
 function AnalysisRow({ analysis }: { readonly analysis: DashboardAnalysis }) {
@@ -51,27 +79,38 @@ function AnalysisRow({ analysis }: { readonly analysis: DashboardAnalysis }) {
   );
 }
 
-function EmptyState() {
+function EmptyState({ hasFilter }: { readonly hasFilter: boolean }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 text-center">
-      <span className="text-4xl mb-4">{'\u{1F3AC}'}</span>
-      <h3 className="text-lg font-semibold text-ink mb-2">No analyses yet...</h3>
+      <Clapperboard className="w-10 h-10 text-ink-light mb-4" />
+      <h3 className="text-lg font-semibold text-ink mb-2">
+        {hasFilter ? 'No matching analyses' : 'No analyses yet...'}
+      </h3>
       <p className="text-sm text-ink-light mb-6 max-w-sm">
-        Start analyzing your reels to see how they compare against top performers in your niche.
+        {hasFilter
+          ? 'Try adjusting your filter to see more results.'
+          : 'Start analyzing your reels to see how they compare against top performers in your niche.'}
       </p>
-      <Link
-        to="/analyze"
-        className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-warm-bg font-semibold rounded-full hover:bg-ink/90 transition-transform hover:scale-105 active:scale-95 text-sm"
-      >
-        Analyze Your First Reel
-      </Link>
+      {!hasFilter && (
+        <Link
+          to="/analyze"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-warm-bg font-semibold rounded-full hover:bg-ink/90 transition-transform hover:scale-105 active:scale-95 text-sm"
+        >
+          Analyze Your First Reel
+        </Link>
+      )}
     </div>
   );
 }
 
 export function AnalysesTab() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('all');
-  const filtered = filterAnalyses(mockRecentAnalyses, activeFilter);
+  const [activeSort, setActiveSort] = useState<SortValue>('newest');
+
+  const results = useMemo(() => {
+    const filtered = filterAnalyses(mockAnalysesHistory, activeFilter);
+    return sortAnalyses(filtered, activeSort);
+  }, [activeFilter, activeSort]);
 
   return (
     <motion.div
@@ -82,31 +121,49 @@ export function AnalysesTab() {
     >
       <h1 className="text-2xl font-serif font-bold tracking-tight">My Analyses</h1>
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2">
-        {filters.map((filter) => (
-          <button
-            key={filter.value}
-            type="button"
-            onClick={() => setActiveFilter(filter.value)}
-            className={cn(
-              'px-4 py-2 rounded-full text-sm font-medium transition-colors',
-              activeFilter === filter.value
-                ? 'bg-lilac text-lilac-dark'
-                : 'border border-ink/15 text-ink-light hover:border-ink/30'
-            )}
+      {/* Filters + Sort */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex flex-wrap gap-2 flex-1">
+          {filters.map((filter) => (
+            <button
+              key={filter.value}
+              type="button"
+              onClick={() => setActiveFilter(filter.value)}
+              className={cn(
+                'px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer',
+                activeFilter === filter.value
+                  ? 'bg-lilac text-lilac-dark'
+                  : 'border border-ink/15 text-ink-light hover:border-ink/30'
+              )}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative shrink-0">
+          <ArrowUpDown className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-light pointer-events-none" />
+          <select
+            value={activeSort}
+            onChange={(e) => setActiveSort(e.target.value as SortValue)}
+            aria-label="Sort analyses"
+            className="appearance-none pl-9 pr-8 py-2 rounded-full text-sm font-medium border border-ink/15 text-ink-light bg-transparent hover:border-ink/30 transition-colors cursor-pointer focus:outline-none"
           >
-            {filter.label}
-          </button>
-        ))}
+            {sortOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* List */}
-      {filtered.length === 0 ? (
-        <EmptyState />
+      {results.length === 0 ? (
+        <EmptyState hasFilter={activeFilter !== 'all'} />
       ) : (
         <div className="flex flex-col gap-3">
-          {filtered.map((analysis) => (
+          {results.map((analysis) => (
             <AnalysisRow key={analysis.id} analysis={analysis} />
           ))}
         </div>

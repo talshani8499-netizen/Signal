@@ -1,3 +1,5 @@
+import React from 'react';
+import { ShoppingBag, Dumbbell, Sparkles, UtensilsCrossed, Home, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { NicheType } from '@/src/types/User';
 
@@ -5,16 +7,16 @@ interface NicheBadgeProps {
   readonly niche: NicheType;
 }
 
-const nicheMap: Record<NicheType, { emoji: string; label: string }> = {
-  ecommerce: { emoji: '\u{1F6CD}\uFE0F', label: 'E-commerce' },
-  fitness: { emoji: '\u{1F4AA}', label: 'Fitness' },
-  beauty: { emoji: '\u{1F484}', label: 'Beauty' },
-  food: { emoji: '\u{1F373}', label: 'Food' },
-  'real-estate': { emoji: '\u{1F3E0}', label: 'Real Estate' },
+const nicheMap: Record<NicheType, { icon: LucideIcon; label: string }> = {
+  ecommerce: { icon: ShoppingBag, label: 'E-commerce' },
+  fitness: { icon: Dumbbell, label: 'Fitness' },
+  beauty: { icon: Sparkles, label: 'Beauty' },
+  food: { icon: UtensilsCrossed, label: 'Food' },
+  'real-estate': { icon: Home, label: 'Real Estate' },
 };
 
 export function NicheBadge({ niche }: NicheBadgeProps) {
-  const { emoji, label } = nicheMap[niche];
+  const { icon: Icon, label } = nicheMap[niche];
 
   return (
     <span
@@ -24,7 +26,7 @@ export function NicheBadge({ niche }: NicheBadgeProps) {
         'bg-ink/5 border border-ink/10'
       )}
     >
-      <span>{emoji}</span>
+      <Icon className="w-3.5 h-3.5" />
       <span>{label}</span>
     </span>
   );

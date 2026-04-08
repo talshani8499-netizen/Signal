@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { BarChart3, Clapperboard, Lock, ArrowRight } from 'lucide-react';
 import { useUser } from '@/src/contexts/UserContext';
 
 export function ResultsCTA() {
@@ -14,7 +15,7 @@ export function ResultsCTA() {
         {isPro ? (
           <>
             <p className="text-lg font-bold text-ink mb-1">
-              {'\uD83D\uDCCA'} Analyze Another Reel
+              <BarChart3 className="w-5 h-5 inline mr-1" /> Analyze Another Reel
             </p>
             <p className="text-sm text-ink-light mb-4">
               Run unlimited analyses with your Pro plan.
@@ -23,13 +24,13 @@ export function ResultsCTA() {
               onClick={() => navigate('/analyze')}
               className="w-full bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm"
             >
-              Analyze Another Reel {'\u2192'}
+              Analyze Another Reel <ArrowRight className="w-4 h-4 inline ml-1" />
             </button>
           </>
         ) : hasAnalysesLeft ? (
           <>
             <p className="text-lg font-bold text-ink mb-1">
-              {'\uD83D\uDCCA'} Analyze Another Reel
+              <BarChart3 className="w-5 h-5 inline mr-1" /> Analyze Another Reel
             </p>
             <p className="text-sm text-ink-light mb-4">
               You have {freeAnalysesRemaining} free{' '}
@@ -39,19 +40,22 @@ export function ResultsCTA() {
               onClick={() => navigate('/analyze')}
               className="w-full bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm"
             >
-              Analyze Another Reel {'\u2192'}
+              Analyze Another Reel <ArrowRight className="w-4 h-4 inline ml-1" />
             </button>
           </>
         ) : (
           <>
             <p className="text-lg font-bold text-ink mb-1">
-              {'\uD83D\uDCCA'} Go Pro for Unlimited Analyses
+              <BarChart3 className="w-5 h-5 inline mr-1" /> Go Pro for Unlimited Analyses
             </p>
             <p className="text-sm text-ink-light mb-4">
               You&apos;ve used all your free analyses. Upgrade to keep going.
             </p>
-            <button className="w-full bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm">
-              Start Pro — $9.99/month {'\u2192'}
+            <button
+              onClick={() => navigate('/#pricing')}
+              className="w-full bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm"
+            >
+              Start Pro — $9.99/month <ArrowRight className="w-4 h-4 inline ml-1" />
             </button>
           </>
         )}
@@ -62,7 +66,7 @@ export function ResultsCTA() {
         {isPro ? (
           <>
             <p className="text-lg font-bold text-ink mb-1">
-              {'\uD83C\uDFAC'} Build a New Video Idea
+              <Clapperboard className="w-5 h-5 inline mr-1" /> Build a New Video Idea
             </p>
             <p className="text-sm text-ink-light mb-4">
               We&apos;ll generate video ideas based on what&apos;s winning in your niche.
@@ -71,23 +75,26 @@ export function ResultsCTA() {
               onClick={() => navigate('/ideas')}
               className="w-full bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm"
             >
-              Build My Next Reel {'\u2192'}
+              Build My Next Reel <ArrowRight className="w-4 h-4 inline ml-1" />
             </button>
           </>
         ) : (
           <>
             <p className="text-lg font-bold text-ink mb-1">
-              {'\uD83C\uDFAC'} Get Your Next Winning Script
+              <Clapperboard className="w-5 h-5 inline mr-1" /> Get Your Next Winning Script
             </p>
             <p className="text-sm text-ink-light mb-4">
               We&apos;ll generate video ideas based on what&apos;s working in your niche
               right now.
             </p>
-            <button className="w-full bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm">
-              Build My Next Reel {'\u2192'}
+            <button
+              onClick={() => navigate('/ideas')}
+              className="w-full bg-ink text-warm-bg rounded-full py-3 font-semibold hover:bg-ink/90 transition-colors text-sm"
+            >
+              Build My Next Reel <ArrowRight className="w-4 h-4 inline ml-1" />
             </button>
             <p className="text-xs text-ink-light text-center mt-2">
-              {'\uD83D\uDD12'} Pro — $9.99/month
+              <Lock className="w-3 h-3 inline mr-0.5" /> Pro — $9.99/month
             </p>
           </>
         )}

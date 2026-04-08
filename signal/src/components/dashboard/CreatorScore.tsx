@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { TrendingUp } from 'lucide-react';
 import { AnimatedCounter } from '@/src/components/shared/AnimatedCounter';
 import { mockCreatorScore } from '@/src/data/mockDashboardData';
 
@@ -17,7 +18,8 @@ const stats = [
   },
   {
     label: 'Trend',
-    value: '\u25B2 Improving',
+    value: 'Improving',
+    showTrendIcon: true,
   },
 ];
 
@@ -52,7 +54,7 @@ export function CreatorScore() {
       </div>
 
       <p className="text-sm text-ink-light mb-6">
-        {'\u{1F4C8}'} +{monthlyChange} points this month
+        <TrendingUp className="w-4 h-4 inline mr-1" /> +{monthlyChange} points this month
       </p>
 
       {/* Mini stats row */}
@@ -62,7 +64,10 @@ export function CreatorScore() {
             <p className="text-xs text-ink-light uppercase tracking-wider mb-0.5">
               {stat.label}
             </p>
-            <p className="text-sm font-semibold text-ink">{stat.value}</p>
+            <p className="text-sm font-semibold text-ink flex items-center gap-1 justify-center sm:justify-start">
+              {'showTrendIcon' in stat && stat.showTrendIcon && <TrendingUp className="w-3.5 h-3.5" />}
+              {stat.value}
+            </p>
           </div>
         ))}
       </div>

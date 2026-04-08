@@ -189,7 +189,7 @@ export function PricingSection() {
             note="One brand deal pays for 3 years."
             onCTAClick={() => {
               track('cta_clicked', { section: 'pricing', plan: 'pro' });
-              navigate('/auth');
+              navigate('/auth?context=paywall');
             }}
           />
         </motion.div>

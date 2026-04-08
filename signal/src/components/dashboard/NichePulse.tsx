@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Radio, ArrowRight, Ruler, Anchor, Music, type LucideIcon } from 'lucide-react';
 import { useUser } from '@/src/contexts/UserContext';
 import { mockNicheInsights } from '@/src/data/mockDashboardData';
 
@@ -8,6 +9,12 @@ const nicheDisplayNames: Record<string, string> = {
   beauty: 'Beauty',
   food: 'Food',
   'real-estate': 'Real Estate',
+};
+
+const insightIconMap: Record<string, LucideIcon> = {
+  ruler: Ruler,
+  anchor: Anchor,
+  music: Music,
 };
 
 export function NichePulse() {
@@ -22,7 +29,7 @@ export function NichePulse() {
       transition={{ duration: 0.4, delay: 0.3 }}
     >
       <h2 className="text-lg font-semibold text-ink mb-4">
-        {'\u{1F4E1}'} What&apos;s working in {nicheLabel} this week
+        <Radio className="w-5 h-5 inline mr-1" /> What&apos;s working in {nicheLabel} this week
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -40,12 +47,15 @@ export function NichePulse() {
                     Unlock all niche insights
                   </span>
                   <span className="text-xs text-lilac-dark font-medium">
-                    with Pro {'\u2192'}
+                    with Pro <ArrowRight className="w-3 h-3 inline ml-0.5" />
                   </span>
                 </div>
               )}
               <div className="flex items-center gap-2 mb-3">
-                <span className="text-lg">{insight.icon}</span>
+                {(() => {
+                  const IconComponent = insightIconMap[insight.icon];
+                  return IconComponent ? <IconComponent className="w-5 h-5 text-ink-light" /> : null;
+                })()}
                 <span className="text-xs font-medium text-ink-light uppercase tracking-wider">
                   {insight.category}
                 </span>

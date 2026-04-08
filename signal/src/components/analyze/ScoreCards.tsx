@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Trophy, AlertTriangle, Heart } from 'lucide-react';
 import { AnimatedCounter } from '@/src/components/shared/AnimatedCounter';
 import type { AnalysisResult } from '@/src/types/Analysis';
 
@@ -17,9 +18,9 @@ function getPercentileColor(percentile: number): string {
 }
 
 function getArcColor(percentile: number): string {
-  if (percentile >= 80) return '#10B981';
-  if (percentile <= 20) return '#EF4444';
-  return '#F59E0B';
+  if (percentile >= 80) return 'var(--color-green-dark)';
+  if (percentile <= 20) return 'var(--color-red-dark)';
+  return 'var(--color-amber-dark)';
 }
 
 function PercentileGauge({ percentile }: { readonly percentile: number }) {
@@ -38,7 +39,8 @@ function PercentileGauge({ percentile }: { readonly percentile: number }) {
       <path
         d={`M ${cx - radius} ${cy} A ${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`}
         fill="none"
-        stroke="#E5E7EB"
+        stroke="var(--color-ink)"
+        strokeOpacity={0.1}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
       />
@@ -92,7 +94,7 @@ export function ScoreCards({ result }: ScoreCardsProps) {
 
       {/* Winner Similarity */}
       <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center text-center">
-        <span className="text-2xl mb-1">{'\u{1F3C6}'}</span>
+        <Trophy className="w-7 h-7 text-green-dark mb-1" />
         <div className="text-2xl font-bold font-mono text-green-dark">
           <AnimatedCounter value={result.winnerSimilarity} suffix="%" />
         </div>
@@ -101,7 +103,7 @@ export function ScoreCards({ result }: ScoreCardsProps) {
 
       {/* Underperformer Similarity */}
       <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center text-center">
-        <span className="text-2xl mb-1">{'\u26A0\uFE0F'}</span>
+        <AlertTriangle className="w-7 h-7 text-red-dark mb-1" />
         <div className="text-2xl font-bold font-mono text-red-dark">
           <AnimatedCounter value={result.underperformerSimilarity} suffix="%" />
         </div>
@@ -111,7 +113,7 @@ export function ScoreCards({ result }: ScoreCardsProps) {
       {/* Predicted Like Rate — spans 2 on mobile for balance, or fits in row on desktop */}
       <div className="col-span-2 lg:col-span-4 bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex items-center justify-center gap-6">
         <div className="flex items-center gap-3">
-          <span className="text-2xl">{'\u2764\uFE0F'}</span>
+          <Heart className="w-7 h-7 text-red" />
           <div>
             <div className="text-2xl font-bold font-mono text-ink">
               <AnimatedCounter value={result.predictedLikeRate} suffix="%" decimals={1} />

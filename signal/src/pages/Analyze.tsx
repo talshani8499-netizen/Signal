@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { UploadState } from '@/src/components/analyze/UploadState';
 import { ProcessingState } from '@/src/components/analyze/ProcessingState';
 import { ResultsHeader } from '@/src/components/analyze/ResultsHeader';
@@ -97,7 +98,7 @@ export default function Analyze() {
                   href="/auth?context=post-analysis"
                   className="text-sm text-lilac-dark hover:underline"
                 >
-                  Create an account to save your results {'\u2192'}
+                  Create an account to save your results <ArrowRight className="w-3 h-3 inline ml-0.5" />
                 </a>
               </div>
             </div>

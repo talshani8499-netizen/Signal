@@ -1,4 +1,4 @@
-import { Activity } from 'lucide-react';
+import { Activity, Trophy } from 'lucide-react';
 import type { VerdictType } from '@/src/types';
 
 interface ShareCardProps {
@@ -39,7 +39,7 @@ export function ShareCard({ percentile, niche, verdict }: ShareCardProps) {
   return (
     <div className="text-center">
       <p className="text-sm text-ink-light mb-3">
-        Your reel hit top {displayPercentile}% {'\uD83C\uDFC6'} — share your result
+        Your reel hit top {displayPercentile}% <Trophy className="w-4 h-4 inline mx-0.5" /> — share your result
       </p>
 
       {/* Branded preview card */}

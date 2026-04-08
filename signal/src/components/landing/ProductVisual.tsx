@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { Clapperboard } from 'lucide-react';
 import { InteractiveHoverButton } from '@/components/ui/interactive-hover-button';
 import { PRE_LAUNCH } from '@/src/config/featureFlags';
 import { DualCTA } from '@/src/components/prelaunch/DualCTA';
@@ -12,7 +13,7 @@ function MockAnalysisCard() {
       {/* Reel preview area */}
       <div className="flex flex-col sm:flex-row gap-6">
         <div className="w-full sm:w-48 h-64 sm:h-auto bg-ink/5 rounded-xl flex items-center justify-center relative shrink-0">
-          <div className="text-4xl">🎬</div>
+          <Clapperboard className="w-10 h-10 text-ink-light" />
           <div className="absolute top-3 left-3 bg-lilac text-lilac-dark text-xs font-semibold px-2 py-1 rounded-full">
             E-commerce
           </div>

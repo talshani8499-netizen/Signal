@@ -10,14 +10,8 @@ import Landing from "./pages/Landing";
 import Analyze from "./pages/Analyze";
 import Dashboard from "./pages/Dashboard";
 import Auth from "./pages/Auth";
-
-function IdeasPlaceholder() {
-  return <div className="p-8 text-center text-ink-light text-lg">Ideas</div>;
-}
-
-function TrendsPlaceholder() {
-  return <div className="p-8 text-center text-ink-light text-lg">Trends</div>;
-}
+import Trends from "./pages/Trends";
+import IdeasBoard from "./pages/IdeasBoard";
 
 export default function App() {
   return (
@@ -27,10 +21,10 @@ export default function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<Landing />} />
             <Route path="analyze" element={<Analyze />} />
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="ideas" element={<IdeasPlaceholder />} />
-            <Route path="trends" element={<TrendsPlaceholder />} />
           </Route>
+          <Route path="/ideas" element={<IdeasBoard />} />
+          <Route path="/trends" element={<Trends />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/auth" element={<Auth />} />
         </Routes>
       </BrowserRouter>

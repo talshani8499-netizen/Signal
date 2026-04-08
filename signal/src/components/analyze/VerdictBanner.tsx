@@ -1,4 +1,6 @@
+import React from 'react';
 import { motion } from 'motion/react';
+import { Trophy, BarChart3, TrendingDown, AlertTriangle } from 'lucide-react';
 import type { VerdictType } from '@/src/types/Analysis';
 
 interface VerdictBannerProps {
@@ -46,22 +48,23 @@ function getVerdictConfig(verdict: VerdictType): VerdictConfig {
   }
 }
 
-function getVerdictEmoji(verdict: VerdictType): string {
+function getVerdictIcon(verdict: VerdictType): React.ReactNode {
+  const className = "w-5 h-5 inline mr-1";
   switch (verdict) {
     case 'winner':
-      return '\u{1F3C6}';
+      return <Trophy className={className} />;
     case 'solid':
-      return '\u{1F4CA}';
+      return <BarChart3 className={className} />;
     case 'needs-work':
-      return '\u{1F4C9}';
+      return <TrendingDown className={className} />;
     case 'flop':
-      return '\u{1F6A8}';
+      return <AlertTriangle className={className} />;
   }
 }
 
 export function VerdictBanner({ verdict }: VerdictBannerProps) {
   const config = getVerdictConfig(verdict);
-  const emoji = getVerdictEmoji(verdict);
+  const icon = getVerdictIcon(verdict);
 
   return (
     <motion.div
@@ -71,7 +74,7 @@ export function VerdictBanner({ verdict }: VerdictBannerProps) {
       className={`${config.bgColor} ${config.borderColor} border-l-4 rounded-2xl p-5 text-center bg-card shadow-sm`}
     >
       <p className={`text-lg md:text-xl font-bold ${config.textColor}`}>
-        {emoji} {config.message}
+        {icon} {config.message}
       </p>
     </motion.div>
   );

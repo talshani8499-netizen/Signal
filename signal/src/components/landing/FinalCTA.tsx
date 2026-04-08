@@ -25,7 +25,8 @@ function FinalInput() {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="Paste your Instagram, TikTok, or YouTube link"
-          className="flex-1 px-5 py-4 rounded-2xl border border-warm-bg/20 bg-warm-bg/10 text-warm-bg placeholder:text-warm-bg/50 focus:outline-none focus:ring-2 focus:ring-lilac/40 transition-shadow text-base"
+          aria-label="Paste your reel URL"
+          className="flex-1 px-5 py-4 rounded-2xl border border-warm-bg/20 bg-warm-bg/10 text-warm-bg placeholder:text-warm-bg/50 focus:outline-none transition-shadow text-base"
         />
         <button
           type="submit"

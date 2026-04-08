@@ -81,7 +81,8 @@ export function FoundingMemberCard() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email"
-            className="w-full px-4 py-3 rounded-xl border border-ink/10 bg-warm-bg text-ink placeholder:text-ink-light/60 focus:outline-none focus:ring-2 focus:ring-lilac-dark/30 transition-shadow"
+            aria-label="Email address"
+            className="w-full px-4 py-3 rounded-xl border border-ink/10 bg-warm-bg text-ink placeholder:text-ink-light/60 focus:outline-none transition-shadow"
           />
           <button
             type="submit"

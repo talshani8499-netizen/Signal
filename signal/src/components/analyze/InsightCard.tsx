@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import type { Insight, InsightTag } from '@/src/types';
 
 interface InsightCardProps {
@@ -15,28 +16,28 @@ function getTagConfig(tag: InsightTag): TagConfig {
   switch (tag) {
     case 'strength':
       return {
-        label: '\uD83D\uDFE2 STRENGTH',
+        label: 'STRENGTH',
         borderColor: 'border-l-green',
         pillBg: 'bg-green/15',
         pillText: 'text-green-dark',
       };
     case 'improve':
       return {
-        label: '\uD83D\uDFE1 IMPROVE',
+        label: 'IMPROVE',
         borderColor: 'border-l-amber',
         pillBg: 'bg-amber/15',
         pillText: 'text-amber-dark',
       };
     case 'risk':
       return {
-        label: '\uD83D\uDD34 RISK',
+        label: 'RISK',
         borderColor: 'border-l-red',
         pillBg: 'bg-red/15',
         pillText: 'text-red-dark',
       };
     case 'pattern':
       return {
-        label: '\uD83D\uDD35 PATTERN',
+        label: 'PATTERN',
         borderColor: 'border-l-blue',
         pillBg: 'bg-blue/15',
         pillText: 'text-blue-dark',
@@ -58,8 +59,8 @@ export function InsightCard({ insight }: InsightCardProps) {
       </span>
       <h4 className="text-lg font-bold text-ink mb-2">{insight.headline}</h4>
       <p className="text-sm text-ink-light mb-3">{insight.dataPoint}</p>
-      <p className="text-sm text-ink-light italic">
-        {'\u2192'} {insight.recommendation}
+      <p className="text-sm text-ink-light italic flex items-start gap-1.5">
+        <ArrowRight className="w-4 h-4 shrink-0 mt-0.5" /> {insight.recommendation}
       </p>
     </div>
   );

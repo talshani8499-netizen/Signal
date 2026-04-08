@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Heart, Eye } from 'lucide-react';
 import type { Neighbor } from '@/src/types/Analysis';
 
 interface NeighborCardProps {
@@ -42,10 +42,10 @@ export function NeighborCard({ neighbor, type }: NeighborCardProps) {
           </p>
           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
             <span className="text-xs text-ink-light flex items-center gap-0.5">
-              {'\u2764\uFE0F'} {neighbor.likeRate}%
+              <Heart className="w-3 h-3 inline" /> {neighbor.likeRate}%
             </span>
             <span className="text-xs text-ink-light flex items-center gap-0.5">
-              {'\u{1F441}\uFE0F'} {formatViewCount(neighbor.viewCount)}
+              <Eye className="w-3 h-3 inline" /> {formatViewCount(neighbor.viewCount)}
             </span>
             <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${matchColor}`}>
               {neighbor.similarityScore}% match

@@ -97,7 +97,7 @@ export const mockRecentAnalyses: readonly DashboardAnalysis[] = [
 export const mockNicheInsights: readonly NicheInsight[] = [
   {
     id: 'ni1',
-    icon: '\u{1F4CF}',
+    icon: 'ruler',
     category: 'Format Trend',
     title: 'Short-form outperforms by 2.3x',
     description:
@@ -105,7 +105,7 @@ export const mockNicheInsights: readonly NicheInsight[] = [
   },
   {
     id: 'ni2',
-    icon: '\u{1FA9D}',
+    icon: 'anchor',
     category: 'Hook Trend',
     title: '"Did you know..." hooks are surging',
     description:
@@ -113,10 +113,83 @@ export const mockNicheInsights: readonly NicheInsight[] = [
   },
   {
     id: 'ni3',
-    icon: '\u{1F3B5}',
+    icon: 'music',
     category: 'Audio Trend',
     title: 'Lo-fi beats dominate top reels',
     description:
       'Chill lo-fi background tracks appear in 68% of top-performing e-commerce reels this week.',
+  },
+];
+
+export const mockNichePulse: readonly { readonly title: string; readonly description: string; readonly tag: string }[] = [
+  {
+    title: 'Split-screen comparisons are surging',
+    description:
+      'Reels using side-by-side product comparisons are seeing 2.3x more saves this week.',
+    tag: 'Format Trend',
+  },
+  {
+    title: '"Stop scrolling if you..." hooks dominate',
+    description:
+      'Direct-address hooks outperform question hooks by 40% for product-focused reels.',
+    tag: 'Hook Pattern',
+  },
+  {
+    title: 'Lo-fi beats + voiceover = high retention',
+    description:
+      'Calm background music paired with confident voiceover is the top audio combo this week.',
+    tag: 'Audio Trend',
+  },
+];
+
+export const mockAnalysesHistory: readonly DashboardAnalysis[] = [
+  ...mockRecentAnalyses,
+  {
+    id: 'a6',
+    title: 'My morning routine as an ecom founder',
+    niche: 'ecommerce',
+    percentile: 34,
+    date: '2 weeks ago',
+    thumbnailUrl: 'https://picsum.photos/seed/dash6/400/300',
+  },
+  {
+    id: 'a7',
+    title: 'Product photography tips for beginners',
+    niche: 'ecommerce',
+    percentile: 88,
+    date: '2 weeks ago',
+    thumbnailUrl: 'https://picsum.photos/seed/dash7/400/300',
+  },
+  {
+    id: 'a8',
+    title: 'Stop doing this with your product pages',
+    niche: 'ecommerce',
+    percentile: 71,
+    date: '3 weeks ago',
+    thumbnailUrl: 'https://picsum.photos/seed/dash8/400/300',
+  },
+  {
+    id: 'a9',
+    title: 'TikTok vs Reels: which converts better?',
+    niche: 'ecommerce',
+    percentile: 55,
+    date: '3 weeks ago',
+    thumbnailUrl: 'https://picsum.photos/seed/dash9/400/300',
+  },
+  {
+    id: 'a10',
+    title: 'I tested 50 hooks — here is what worked',
+    niche: 'ecommerce',
+    percentile: 94,
+    date: '1 month ago',
+    thumbnailUrl: 'https://picsum.photos/seed/dash10/400/300',
+  },
+  {
+    id: 'a11',
+    title: 'Dropshipping in 2026: still worth it?',
+    niche: 'ecommerce',
+    percentile: 19,
+    date: '1 month ago',
+    thumbnailUrl: 'https://picsum.photos/seed/dash11/400/300',
   },
 ];

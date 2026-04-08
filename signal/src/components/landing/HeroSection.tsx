@@ -51,7 +51,8 @@ function LiveHeroInput() {
           onChange={(e) => setUrl(e.target.value)}
           onFocus={() => track('hero_input_focused')}
           placeholder="Paste your Instagram, TikTok, or YouTube link"
-          className="flex-1 px-5 py-4 rounded-2xl border border-ink/10 bg-card text-ink placeholder:text-ink-light/60 shadow-sm focus:outline-none focus:ring-2 focus:ring-lilac-dark/30 transition-shadow text-base"
+          aria-label="Paste your reel URL"
+          className="flex-1 px-5 py-4 rounded-2xl border border-ink/10 bg-card text-ink placeholder:text-ink-light/60 shadow-sm focus:outline-none transition-shadow text-base"
         />
         <button
           type="submit"

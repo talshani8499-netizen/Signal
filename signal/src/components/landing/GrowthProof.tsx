@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { TrendingDown, TrendingUp } from 'lucide-react';
 import { AnimatedCounter } from '@/src/components/shared/AnimatedCounter';
 import { useInView } from '@/src/hooks/useInView';
 
@@ -33,7 +34,7 @@ function ViralComparison() {
       <div className="space-y-2">
         <p className="text-sm font-medium text-ink-light">Posting blind</p>
         <div className="flex items-center gap-2">
-          <span className="text-lg">📉</span>
+          <TrendingDown className="w-5 h-5 text-red" />
           <div className="flex-1 h-2 bg-ink/5 rounded-full overflow-hidden relative">
             <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-ink/10 via-ink/10 to-ink/10 rounded-full" />
             <div className="absolute top-0 left-[72%] w-1.5 h-2 bg-red rounded-full" />
@@ -48,7 +49,7 @@ function ViralComparison() {
       <div className="space-y-2">
         <p className="text-sm font-medium text-green-dark">With Signal</p>
         <div className="flex items-center gap-2">
-          <span className="text-lg">📈</span>
+          <TrendingUp className="w-5 h-5 text-green-dark" />
           <div className="flex-1 h-2 bg-green/10 rounded-full overflow-hidden relative">
             <div className="absolute inset-y-0 left-0 w-[85%] bg-gradient-to-r from-green/30 to-green rounded-full" />
             <div className="absolute top-0 left-[40%] w-1.5 h-2 bg-green-dark rounded-full" />

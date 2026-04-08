@@ -14,7 +14,7 @@ export function WaitlistConfirmation() {
       </p>
       <a
         href="#"
-        className="inline-flex items-center gap-2 bg-[#5865F2] text-white px-6 py-3 rounded-full font-medium hover:bg-[#4752C4] transition-colors"
+        className="inline-flex items-center gap-2 bg-discord text-white px-6 py-3 rounded-full font-medium hover:bg-discord/85 transition-colors"
       >
         Join Signal Discord
       </a>

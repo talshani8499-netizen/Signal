@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Zap, Clapperboard } from 'lucide-react';
 import { useUser } from '@/src/contexts/UserContext';
 import { NicheBadge } from '@/src/components/shared/NicheBadge';
 
@@ -24,11 +25,11 @@ export function WelcomeHeader() {
           <NicheBadge niche={user.niche} />
           {isPro ? (
             <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium bg-lilac text-lilac-dark">
-              {'\u26A1'} Pro Member
+              <Zap className="w-3.5 h-3.5" /> Pro Member
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 text-sm text-ink-light">
-              {'\u{1F3AC}'} {freeAnalysesRemaining} free analyses remaining
+              <Clapperboard className="w-3.5 h-3.5" /> {freeAnalysesRemaining} free analyses remaining
               <Link
                 to="/#pricing"
                 className="text-lilac-dark font-medium hover:underline ml-1"

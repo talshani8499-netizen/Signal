@@ -72,7 +72,8 @@ export function UploadState({ onAnalyze }: UploadStateProps) {
           onChange={(e) => setUrl(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Paste your Instagram, TikTok, or YouTube link"
-          className="w-full h-16 md:h-20 pl-14 pr-36 md:pr-40 rounded-xl border-2 border-ink/10 bg-white text-base md:text-lg focus:outline-none focus:border-ink/30 transition-colors"
+          aria-label="Paste your reel URL"
+          className="w-full h-16 md:h-20 pl-14 pr-36 md:pr-40 rounded-xl border-2 border-ink/10 bg-card text-base md:text-lg focus:outline-none focus:border-ink/30 transition-colors"
         />
         <button
           onClick={handleSubmit}

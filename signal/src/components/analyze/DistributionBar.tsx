@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { ChevronUp } from 'lucide-react';
 
 interface DistributionBarProps {
   readonly percentile: number;
@@ -37,7 +38,7 @@ export function DistributionBar({ percentile, niche, totalReels }: DistributionB
           <div className="bg-ink text-warm-bg text-xs font-semibold px-2 py-1 rounded-md whitespace-nowrap">
             Your reel &middot; {displayLabel}
           </div>
-          <div className="text-ink text-lg leading-none mt-0.5">{'\u25B2'}</div>
+          <ChevronUp className="w-5 h-5 text-ink -mt-1" />
         </motion.div>
       </div>
 

@@ -1,4 +1,6 @@
 import { motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
+import { Flame, Trophy, Clapperboard, ArrowRight } from 'lucide-react';
 import { mockStreak, mockRecentAnalyses } from '@/src/data/mockDashboardData';
 import { PercentileBadge } from '@/src/components/shared/PercentileBadge';
 import { ProGate } from '@/src/components/shared/ProGate';
@@ -10,7 +12,7 @@ function StreakCard() {
   return (
     <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col">
       <h3 className="text-sm font-semibold text-ink mb-3">
-        {'\u{1F525}'} {weeks}-week streak
+        <Flame className="w-4 h-4 inline mr-1" /> {weeks}-week streak
       </h3>
       <div className="flex items-center gap-2 mb-3">
         {dots.map((filled, i) => (
@@ -37,7 +39,7 @@ function BestResultCard() {
   return (
     <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col">
       <h3 className="text-sm font-semibold text-ink mb-3">
-        {'\u{1F3C6}'} Your Best Result
+        <Trophy className="w-4 h-4 inline mr-1" /> Your Best Result
       </h3>
       <div className="flex items-center gap-3 mb-3">
         <img
@@ -61,30 +63,37 @@ function BestResultCard() {
 }
 
 function BlueprintCard() {
+  const navigate = useNavigate();
+
   return (
     <ProGate
       featureName="Reel Blueprints"
       fallback={
-        <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center justify-center text-center opacity-80">
-          <span className="text-2xl mb-2">{'\u{1F3AC}'}</span>
+        <button
+          type="button"
+          onClick={() => navigate('/#pricing')}
+          className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center justify-center text-center opacity-80 w-full cursor-pointer hover:opacity-100 transition-opacity"
+        >
+          <Clapperboard className="w-7 h-7 text-ink-light mb-2" />
           <h3 className="text-sm font-semibold text-ink mb-1">Build a Blueprint</h3>
           <p className="text-xs text-ink-light mb-3">
             Unlock Reel Blueprints with Pro
           </p>
-          <span className="text-xs font-medium text-lilac-dark">
-            Upgrade to Pro {'\u2192'}
+          <span className="text-xs font-medium text-lilac-dark inline-flex items-center gap-1">
+            Upgrade to Pro <ArrowRight className="w-3 h-3" />
           </span>
-        </div>
+        </button>
       }
     >
       <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center justify-center text-center">
-        <span className="text-2xl mb-2">{'\u{1F3AC}'}</span>
+        <Clapperboard className="w-7 h-7 text-ink-light mb-2" />
         <h3 className="text-sm font-semibold text-ink mb-1">Build a Blueprint</h3>
         <p className="text-xs text-ink-light mb-3">
           Create a winning template from your top reels
         </p>
         <button
           type="button"
+          onClick={() => navigate('/ideas')}
           className="text-xs font-medium bg-lilac text-lilac-dark px-4 py-1.5 rounded-full hover:bg-lilac-hover transition-colors"
         >
           Start Building

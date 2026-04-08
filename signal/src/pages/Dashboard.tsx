@@ -1,51 +1,15 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { useCallback, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { DashboardLayout } from '@/src/components/dashboard/DashboardLayout';
-import { WelcomeHeader } from '@/src/components/dashboard/WelcomeHeader';
-import { CreatorScore } from '@/src/components/dashboard/CreatorScore';
-import { StreakSection } from '@/src/components/dashboard/StreakSection';
-import { RecentAnalyses } from '@/src/components/dashboard/RecentAnalyses';
-import { NichePulse } from '@/src/components/dashboard/NichePulse';
-import { DailyAction } from '@/src/components/dashboard/DailyAction';
+import { HomeTab } from '@/src/components/dashboard/HomeTab';
 import { AnalysesTab } from '@/src/components/dashboard/AnalysesTab';
 import { AccountTab } from '@/src/components/dashboard/AccountTab';
 import type { DashboardTab } from '@/src/components/dashboard/types';
 
-function HomeTab() {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3 }}
-      className="flex flex-col gap-6"
-    >
-      <WelcomeHeader />
-      <CreatorScore />
-      <StreakSection />
-      <RecentAnalyses />
-      <NichePulse />
-      <DailyAction />
-    </motion.div>
-  );
-}
+const VALID_TABS: readonly DashboardTab[] = ['home', 'analyses', 'new', 'trends', 'account'];
 
-function TrendsPlaceholder() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="bg-card rounded-2xl border border-ink/10 shadow-sm p-10 text-center"
-    >
-      <span className="text-4xl mb-4 block">{'\u{1F4C8}'}</span>
-      <h2 className="text-xl font-serif font-bold text-ink mb-2">Trends coming soon</h2>
-      <p className="text-sm text-ink-light max-w-md mx-auto">
-        We&apos;re building deep niche trend analysis so you can stay ahead of what&apos;s
-        working. Check back soon.
-      </p>
-    </motion.div>
-  );
+function isValidTab(value: string | null): value is DashboardTab {
+  return value !== null && (VALID_TABS as readonly string[]).includes(value);
 }
 
 function renderTab(tab: DashboardTab) {
@@ -54,8 +18,6 @@ function renderTab(tab: DashboardTab) {
       return <HomeTab />;
     case 'analyses':
       return <AnalysesTab />;
-    case 'trends':
-      return <TrendsPlaceholder />;
     case 'account':
       return <AccountTab />;
     default:
@@ -64,18 +26,39 @@ function renderTab(tab: DashboardTab) {
 }
 
 export default function Dashboard() {
-  const [activeTab, setActiveTab] = useState<DashboardTab>('home');
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  // Redirect to /analyze when "new" tab is selected
+  const tabParam = searchParams.get('tab');
+  const activeTab: DashboardTab = isValidTab(tabParam) ? tabParam : 'home';
+
+  const handleTabChange = useCallback(
+    (tab: DashboardTab) => {
+      if (tab === 'new') {
+        navigate('/analyze');
+        return;
+      }
+      if (tab === 'trends') {
+        navigate('/trends');
+        return;
+      }
+      setSearchParams(tab === 'home' ? {} : { tab });
+    },
+    [navigate, setSearchParams]
+  );
+
+  // Redirect if someone navigates directly to ?tab=new or ?tab=trends
   useEffect(() => {
     if (activeTab === 'new') {
       navigate('/analyze');
     }
+    if (activeTab === 'trends') {
+      navigate('/trends');
+    }
   }, [activeTab, navigate]);
 
   return (
-    <DashboardLayout activeTab={activeTab} onTabChange={setActiveTab}>
+    <DashboardLayout activeTab={activeTab} onTabChange={handleTabChange}>
       {renderTab(activeTab)}
     </DashboardLayout>
   );

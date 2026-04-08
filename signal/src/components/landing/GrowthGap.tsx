@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { TrendingDown, TrendingUp } from 'lucide-react';
 import { useInView } from '@/src/hooks/useInView';
 
 const GUESSING_STEPS = [
@@ -70,7 +71,7 @@ export function GrowthGap() {
             className="bg-card rounded-2xl border border-ink/10 shadow-sm p-8 space-y-6 opacity-80"
           >
             <h3 className="font-serif text-xl font-semibold flex items-center gap-2">
-              <span className="text-2xl">📉</span> The Guessing Game
+              <TrendingDown className="w-6 h-6" /> The Guessing Game
             </h3>
             <StepFlow steps={GUESSING_STEPS} accent="muted" />
             <p className="text-sm text-ink-light">
@@ -87,7 +88,7 @@ export function GrowthGap() {
             className="bg-card rounded-2xl border border-green/30 shadow-sm p-8 space-y-6"
           >
             <h3 className="font-serif text-xl font-semibold flex items-center gap-2">
-              <span className="text-2xl">📈</span> The Signal Way
+              <TrendingUp className="w-6 h-6" /> The Signal Way
             </h3>
             <StepFlow steps={SIGNAL_STEPS} accent="green" />
             <p className="text-sm text-green-dark font-medium">

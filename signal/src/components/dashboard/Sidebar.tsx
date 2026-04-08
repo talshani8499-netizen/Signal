@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Activity, ChevronLeft, ChevronRight, Home, BarChart3, PlusCircle, TrendingUp, Layers, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { DashboardTab } from '@/src/components/dashboard/types';
@@ -14,6 +15,7 @@ interface NavItem {
   readonly label: string;
   readonly highlighted?: boolean;
   readonly proBadge?: boolean;
+  readonly route?: string;
 }
 
 const navItems: readonly NavItem[] = [
@@ -21,12 +23,13 @@ const navItems: readonly NavItem[] = [
   { tab: 'analyses', icon: BarChart3, label: 'My Analyses' },
   { tab: 'new', icon: PlusCircle, label: '+ New Analysis', highlighted: true },
   { tab: 'trends', icon: TrendingUp, label: 'Niche Trends' },
-  { tab: null, icon: Layers, label: 'Reel Blueprints', proBadge: true },
+  { tab: null, icon: Layers, label: 'Reel Blueprints', proBadge: true, route: '/ideas' },
   { tab: 'account', icon: User, label: 'Account' },
 ];
 
 export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <aside
@@ -46,7 +49,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 flex flex-col gap-1 p-3 mt-2">
+      <nav aria-label="Main navigation" className="flex-1 flex flex-col gap-1 p-3 mt-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.tab !== null && activeTab === item.tab;
@@ -56,17 +59,19 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
               key={item.label}
               type="button"
               onClick={() => {
-                if (item.tab !== null) {
+                if (item.route) {
+                  navigate(item.route);
+                } else if (item.tab !== null) {
                   onTabChange(item.tab);
                 }
               }}
-              disabled={item.tab === null}
+              disabled={item.tab === null && !item.route}
               className={cn(
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors w-full text-left',
                 item.highlighted && !isActive && 'bg-lilac text-lilac-dark',
                 isActive && 'bg-lilac/30 text-ink font-medium',
                 !isActive && !item.highlighted && 'text-ink-light hover:bg-ink/5',
-                item.tab === null && 'opacity-70 cursor-not-allowed',
+                item.tab === null && !item.route && 'opacity-70 cursor-not-allowed',
                 collapsed && 'justify-center px-0'
               )}
               title={collapsed ? item.label : undefined}
@@ -91,6 +96,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
           type="button"
           onClick={() => setCollapsed((prev) => !prev)}
           className="flex items-center justify-center w-full rounded-xl p-2 text-ink-light hover:bg-ink/5 transition-colors"
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {collapsed ? (
             <ChevronRight className="w-5 h-5" />

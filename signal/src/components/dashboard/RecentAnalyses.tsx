@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { AnalysisCard } from '@/src/components/dashboard/AnalysisCard';
 import { mockRecentAnalyses } from '@/src/data/mockDashboardData';
 
@@ -15,7 +16,7 @@ export function RecentAnalyses() {
           type="button"
           className="text-sm font-medium text-lilac-dark hover:underline"
         >
-          See All {'\u2192'}
+          See All <ArrowRight className="w-3 h-3 inline ml-0.5" />
         </button>
       </div>
 

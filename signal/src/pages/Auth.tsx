@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowRight, Activity } from "lucide-react";
+import { ArrowRight, Activity, Lock, BarChart3 } from "lucide-react";
 import { Marquee } from "@/components/ui/marquee";
 import InteractiveShowcase from "@/src/components/auth/InteractiveShowcase";
 import ReviewCard from "@/src/components/auth/ReviewCard";
@@ -130,11 +130,11 @@ const fadeUp = (delay: number) => ({
 
 const OAuthButtons: React.FC = () => (
   <div className="space-y-3">
-    <button className="w-full h-12 bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 rounded-xl font-medium flex items-center justify-center gap-3 transition-colors">
+    <button className="w-full h-12 bg-card border border-ink/10 hover:bg-warm-bg text-ink rounded-xl font-medium flex items-center justify-center gap-3 transition-colors">
       <GoogleIcon />
       Continue with Google
     </button>
-    <button className="w-full h-12 bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 rounded-xl font-medium flex items-center justify-center gap-3 transition-colors">
+    <button className="w-full h-12 bg-card border border-ink/10 hover:bg-warm-bg text-ink rounded-xl font-medium flex items-center justify-center gap-3 transition-colors">
       <AppleIcon />
       Continue with Apple
     </button>
@@ -143,18 +143,18 @@ const OAuthButtons: React.FC = () => (
 
 const Divider: React.FC<{ readonly label: string }> = ({ label }) => (
   <div className="flex items-center gap-4">
-    <div className="h-px flex-1 bg-zinc-200" />
-    <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+    <div className="h-px flex-1 bg-ink/10" />
+    <span className="text-xs font-medium text-ink-light uppercase tracking-wider">
       {label}
     </span>
-    <div className="h-px flex-1 bg-zinc-200" />
+    <div className="h-px flex-1 bg-ink/10" />
   </div>
 );
 
 const TrustIndicators: React.FC = () => (
   <div className="flex flex-col items-center gap-1.5 text-xs text-ink-light">
-    <span>{"\u{1F512}"} Free forever &middot; No credit card required</span>
-    <span>{"\u{1F4CA}"} 14,000+ reels analyzed &middot; 5 niches</span>
+    <span><Lock className="w-3.5 h-3.5 inline mr-1" /> Free forever &middot; No credit card required</span>
+    <span><BarChart3 className="w-3.5 h-3.5 inline mr-1" /> 14,000+ reels analyzed &middot; 5 niches</span>
   </div>
 );
 
@@ -171,17 +171,17 @@ export default function Auth() {
   );
 
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-white font-sans">
+    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-card font-sans">
       {/* ===== Left Panel (Desktop only): Showcase + Reviews ===== */}
-      <div className="hidden lg:flex flex-1 flex-col justify-between p-12 relative overflow-hidden bg-gradient-to-br from-purple-50 to-white border-r border-gray-100">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-purple-200/40 via-transparent to-transparent pointer-events-none" />
+      <div className="hidden lg:flex flex-1 flex-col justify-between p-12 relative overflow-hidden bg-gradient-to-br from-lilac/20 to-card border-r border-gray-100">
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-lilac/30 via-transparent to-transparent pointer-events-none" />
 
         <div className="relative z-10 flex justify-between items-start">
           <Link to="/" className="flex items-center gap-2 group w-max">
-            <div className="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-lilac-dark text-white flex items-center justify-center">
               <Activity className="w-4 h-4" />
             </div>
-            <span className="font-bold text-xl tracking-tight text-zinc-900">
+            <span className="font-bold text-xl tracking-tight text-ink">
               SIGNAL
             </span>
           </Link>
@@ -203,22 +203,22 @@ export default function Auth() {
                 <ReviewCard key={review.username} {...review} />
               ))}
             </Marquee>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-purple-50/80 to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-white to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-lilac/15 to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-card to-transparent" />
           </div>
         </div>
       </div>
 
       {/* ===== Right Panel / Mobile: Auth Form ===== */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-white relative">
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-card relative">
         <div className="w-full max-w-md">
           {/* Mobile-only logo */}
           <motion.div {...fadeUp(0)} className="lg:hidden flex justify-center mb-6">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-lilac-dark text-white flex items-center justify-center">
                 <Activity className="w-4 h-4" />
               </div>
-              <span className="font-bold text-xl tracking-tight text-zinc-900">
+              <span className="font-bold text-xl tracking-tight text-ink">
                 SIGNAL
               </span>
             </Link>
@@ -226,10 +226,10 @@ export default function Auth() {
 
           {/* Headline */}
           <motion.div {...fadeUp(0.2)} className="mb-6 text-center">
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900 mb-2">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-ink mb-2">
               {headline}
             </h2>
-            <p className="text-zinc-500 text-sm sm:text-base">{sub}</p>
+            <p className="text-ink-light text-sm sm:text-base">{sub}</p>
           </motion.div>
 
           {/* Mobile-only showcase */}
@@ -274,25 +274,25 @@ export default function Auth() {
             onSubmit={(e) => e.preventDefault()}
           >
             <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-700">
+              <label className="text-sm font-medium text-ink">
                 Email Address
               </label>
               <input
                 type="email"
                 placeholder="alex@example.com"
-                className="w-full h-12 px-4 rounded-xl border border-zinc-200 bg-white text-zinc-900 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all placeholder:text-zinc-400"
+                className="w-full h-12 px-4 rounded-xl border border-ink/10 bg-card text-ink focus:outline-none focus:border-lilac-dark transition-all placeholder:text-ink-light"
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-medium text-zinc-700">
+                <label className="text-sm font-medium text-ink">
                   Password
                 </label>
                 {isLogin && (
                   <a
                     href="#"
-                    className="text-xs font-medium text-purple-600 hover:text-purple-700"
+                    className="text-xs font-medium text-lilac-dark hover:text-lilac-hover"
                   >
                     Forgot password?
                   </a>
@@ -301,11 +301,11 @@ export default function Auth() {
               <input
                 type="password"
                 placeholder="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
-                className="w-full h-12 px-4 rounded-xl border border-zinc-200 bg-white text-zinc-900 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all placeholder:text-zinc-400"
+                className="w-full h-12 px-4 rounded-xl border border-ink/10 bg-card text-ink focus:outline-none focus:border-lilac-dark transition-all placeholder:text-ink-light"
               />
             </div>
 
-            <button className="w-full h-12 mt-2 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-medium flex items-center justify-center gap-2 transition-colors shadow-lg shadow-purple-500/20">
+            <button className="w-full h-12 mt-2 bg-lilac-dark hover:bg-lilac-hover text-white rounded-xl font-medium flex items-center justify-center gap-2 transition-colors shadow-lg shadow-lilac-dark/20">
               {isLogin ? "Sign In" : "Create Account"}
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -314,12 +314,12 @@ export default function Auth() {
           {/* Toggle login/signup */}
           <motion.p
             {...fadeUp(0.9)}
-            className="mt-6 text-center text-sm text-zinc-500"
+            className="mt-6 text-center text-sm text-ink-light"
           >
             {isLogin ? "Don\u2019t have an account? " : "Already have an account? "}
             <button
               onClick={() => setIsLogin((prev) => !prev)}
-              className="font-medium text-purple-600 hover:text-purple-700 transition-colors"
+              className="font-medium text-lilac-dark hover:text-lilac-hover transition-colors"
             >
               {isLogin ? "Create one" : "Sign in"}
             </button>
