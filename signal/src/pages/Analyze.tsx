@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { DashboardLayout } from '@/src/components/dashboard/DashboardLayout';
+import type { DashboardTab } from '@/src/components/dashboard/types';
 import { UploadState } from '@/src/components/analyze/UploadState';
 import { ProcessingState } from '@/src/components/analyze/ProcessingState';
 import { ResultsHeader } from '@/src/components/analyze/ResultsHeader';
@@ -21,6 +24,7 @@ type ScreenState = 'upload' | 'processing' | 'results';
 export default function Analyze() {
   const [state, setState] = useState<ScreenState>('upload');
   const [result, setResult] = useState<AnalysisResult | null>(null);
+  const nav = useNavigate();
 
   const handleAnalyze = () => {
     setState('processing');
@@ -31,8 +35,15 @@ export default function Analyze() {
     setState('results');
   };
 
+  const handleTabChange = useCallback((tab: DashboardTab) => {
+    if (tab === 'new') return; // already here
+    if (tab === 'trends') { nav('/trends'); return; }
+    nav(tab === 'home' ? '/dashboard' : `/dashboard?tab=${tab}`);
+  }, [nav]);
+
   return (
-    <div className="min-h-screen">
+    <DashboardLayout activeTab="new" onTabChange={handleTabChange}>
+    <div>
       <AnimatePresence mode="wait">
         {state === 'upload' && (
           <motion.div
@@ -90,7 +101,7 @@ export default function Analyze() {
                 niche={result.niche}
                 verdict={result.verdict}
               />
-              <ResultsCTA />
+              <ResultsCTA verdict={result.verdict} />
 
               {/* Save results prompt for unauthenticated users */}
               <div className="text-center pt-4">
@@ -108,5 +119,6 @@ export default function Analyze() {
         )}
       </AnimatePresence>
     </div>
+    </DashboardLayout>
   );
 }

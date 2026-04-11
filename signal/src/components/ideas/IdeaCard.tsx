@@ -22,7 +22,7 @@ export function IdeaCard({ idea, onClick }: IdeaCardProps) {
       onClick={() => onClick(idea)}
       whileHover={{ y: -2, boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
       transition={{ duration: 0.15 }}
-      className="w-full cursor-pointer rounded-xl border border-ink/10 bg-card p-4 text-left transition-colors hover:border-ink/20"
+      className="w-full cursor-pointer rounded-xl border border-ink/10 bg-card p-4 text-left hover:border-ink/20 hover:-translate-y-0.5 hover:shadow-md transition-all"
     >
       <div className="mb-2 flex items-start gap-2">
         <span

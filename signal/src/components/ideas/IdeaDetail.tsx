@@ -53,7 +53,7 @@ export function IdeaDetail({ idea, onBack, onStatusChange }: IdeaDetailProps) {
         </div>
 
         {/* Title & Meta */}
-        <h2 className="mb-2 font-serif text-2xl font-bold text-ink">
+        <h2 className="mb-2 font-heading text-2xl font-bold text-ink">
           {idea.title}
         </h2>
         <div className="mb-6 flex flex-wrap gap-2">

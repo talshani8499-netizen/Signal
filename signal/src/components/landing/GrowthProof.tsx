@@ -80,7 +80,7 @@ export function GrowthProof() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="font-serif text-4xl md:text-5xl font-bold text-center max-w-3xl mx-auto leading-tight"
+          className="font-heading text-4xl md:text-5xl font-bold text-center max-w-3xl mx-auto leading-tight"
         >
           Creators who analyze before posting grow faster. Here's the proof.
         </motion.h2>
@@ -95,9 +95,12 @@ export function GrowthProof() {
               transition={{ duration: 0.5, delay: 0.2 + i * 0.15 }}
               className="bg-card rounded-2xl border border-ink/10 shadow-sm p-8 text-center space-y-3"
             >
-              <div className="font-mono text-4xl font-bold text-lilac-dark">
+              <div
+                className="text-4xl md:text-5xl font-heading font-bold text-lilac-dark"
+                style={{ textShadow: '0 0 20px rgba(16, 185, 129, 0.15)' }}
+              >
                 {stat.arrow ? (
-                  <span className="text-green-dark text-5xl">&uarr;</span>
+                  <span className="text-green-dark text-5xl md:text-6xl">&uarr;</span>
                 ) : (
                   <AnimatedCounter
                     value={stat.value ?? 0}
@@ -105,13 +108,23 @@ export function GrowthProof() {
                   />
                 )}
               </div>
-              <h3 className="font-serif text-lg font-semibold">
+              <h3 className="font-heading text-lg font-semibold">
                 {stat.label}
               </h3>
               <p className="text-sm text-ink-light">{stat.detail}</p>
             </motion.div>
           ))}
         </div>
+
+        {/* Competitive framing */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.4, delay: 0.6 }}
+          className="text-center text-lg font-semibold text-ink"
+        >
+          &ldquo;You beat 82% of creators in your niche&rdquo; &mdash; see exactly where you stand.
+        </motion.p>
 
         {/* Viral comparison */}
         <motion.div

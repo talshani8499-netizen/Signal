@@ -21,7 +21,7 @@ function WaitlistCard() {
   return (
     <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-6 flex flex-col items-start gap-4">
       <div className="space-y-1">
-        <h3 className="text-lg font-serif font-bold">
+        <h3 className="text-lg font-heading font-bold">
           Join the Waitlist &mdash; Free
         </h3>
         <p className="text-sm text-ink-light">

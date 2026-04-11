@@ -20,8 +20,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Landing />} />
-            <Route path="analyze" element={<Analyze />} />
           </Route>
+          <Route path="/analyze" element={<Analyze />} />
           <Route path="/ideas" element={<IdeasBoard />} />
           <Route path="/trends" element={<Trends />} />
           <Route path="/dashboard" element={<Dashboard />} />

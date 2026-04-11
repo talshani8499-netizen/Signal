@@ -30,7 +30,8 @@ function FinalInput() {
         />
         <button
           type="submit"
-          className="bg-warm-bg text-ink px-8 py-4 rounded-2xl font-medium hover:bg-warm-bg/90 transition-colors whitespace-nowrap"
+          className="px-8 py-4 rounded-2xl font-semibold text-white hover:opacity-90 transition-colors whitespace-nowrap"
+          style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}
         >
           Analyze
         </button>
@@ -54,18 +55,32 @@ export function FinalCTA() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="font-serif text-4xl md:text-5xl font-bold max-w-3xl mx-auto leading-tight"
+          className="font-heading text-4xl md:text-5xl font-bold max-w-3xl mx-auto leading-tight"
         >
-          Your competitors are already analyzing.
+          Every reel you post blind is growth left on the table.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="text-lg text-warm-bg/70 max-w-xl mx-auto"
+          className="text-base text-warm-bg/60 max-w-xl mx-auto"
         >
-          Every reel you post blind is growth left on the table.
+          Your next competitor is analyzing right now.
         </motion.p>
+
+        {/* Mock live counter */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.4, delay: 0.3 }}
+          className="flex items-center justify-center gap-2"
+        >
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-dark" />
+          </span>
+          <span className="text-sm text-warm-bg/50">2,847 reels analyzed today</span>
+        </motion.div>
 
         {/* CTA */}
         <motion.div

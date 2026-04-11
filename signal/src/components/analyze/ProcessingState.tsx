@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Activity, CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
+import { SignalLogo } from '@/src/components/shared/SignalLogo';
 
 interface ProcessingStateProps {
   readonly onComplete: () => void;
@@ -23,6 +24,9 @@ const MICRO_COPY = [
   'Finding your video\'s closest twins...',
   'Separating winners from the flops...',
   'Writing insights backed by real data...',
+  'Finding your content DNA...',
+  'Checking what the top 5% are doing...',
+  'Building your playbook...',
 ] as const;
 
 function buildSteps(completedCount: number, activeIndex: number): readonly StepState[] {
@@ -95,12 +99,13 @@ export function ProcessingState({ onComplete }: ProcessingStateProps) {
       <motion.div
         animate={{ scale: [1, 1.08, 1] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        className="w-16 h-16 rounded-2xl bg-ink flex items-center justify-center text-warm-bg mb-8 shadow-lg"
+        className="mb-8"
+        style={{ filter: 'drop-shadow(0 0 40px rgba(168, 85, 247, 0.12))' }}
       >
-        <Activity className="w-8 h-8" />
+        <SignalLogo size="xl" />
       </motion.div>
 
-      <h2 className="text-2xl md:text-3xl font-serif font-bold mb-2">
+      <h2 className="text-2xl md:text-3xl font-heading font-bold mb-2">
         Analyzing your reel...
       </h2>
       <p className="text-ink-light mb-10">Usually takes 15-30 seconds</p>
@@ -123,6 +128,12 @@ export function ProcessingState({ onComplete }: ProcessingStateProps) {
             </span>
           </div>
         ))}
+      </div>
+
+      {/* Did you know? */}
+      <div className="bg-card rounded-xl border border-ink/10 p-4 mt-6 text-sm text-ink-light max-w-md mx-auto mb-8">
+        <span className="font-semibold text-ink">Did you know?</span>{' '}
+        73% of viral reels share 3 specific patterns. We&apos;ll show you which ones.
       </div>
 
       {/* Rotating micro-copy */}

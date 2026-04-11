@@ -40,7 +40,7 @@ export function FoundingMemberCard() {
       </div>
 
       <div className="space-y-1">
-        <h3 className="text-lg font-serif font-bold flex items-center gap-2">
+        <h3 className="text-lg font-heading font-bold flex items-center gap-2">
           Founding Member &mdash; $5
         </h3>
         <p className="text-sm text-ink-light">

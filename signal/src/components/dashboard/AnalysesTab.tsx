@@ -74,7 +74,7 @@ function AnalysisRow({ analysis }: { readonly analysis: DashboardAnalysis }) {
           <span className="text-xs text-ink-light">{analysis.date}</span>
         </div>
       </div>
-      <PercentileBadge percentile={analysis.percentile} size="sm" />
+      <PercentileBadge percentile={analysis.percentile} size="md" />
     </div>
   );
 }
@@ -119,7 +119,7 @@ export function AnalysesTab() {
       transition={{ duration: 0.4 }}
       className="flex flex-col gap-4"
     >
-      <h1 className="text-2xl font-serif font-bold tracking-tight">My Analyses</h1>
+      <h1 className="text-2xl font-heading font-bold tracking-tight">My Analyses</h1>
 
       {/* Filters + Sort */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -132,8 +132,8 @@ export function AnalysesTab() {
               className={cn(
                 'px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer',
                 activeFilter === filter.value
-                  ? 'bg-lilac text-lilac-dark'
-                  : 'border border-ink/15 text-ink-light hover:border-ink/30'
+                  ? 'bg-ink text-warm-bg'
+                  : 'bg-card border border-ink/10 text-ink-light hover:border-ink/30'
               )}
             >
               {filter.label}

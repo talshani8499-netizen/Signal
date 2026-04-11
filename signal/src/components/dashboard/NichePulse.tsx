@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
-import { Radio, ArrowRight, Ruler, Anchor, Music, type LucideIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Radio, Video } from 'lucide-react';
 import { useUser } from '@/src/contexts/UserContext';
-import { mockNicheInsights } from '@/src/data/mockDashboardData';
 
 const nicheDisplayNames: Record<string, string> = {
   ecommerce: 'E-commerce',
@@ -11,14 +11,16 @@ const nicheDisplayNames: Record<string, string> = {
   'real-estate': 'Real Estate',
 };
 
-const insightIconMap: Record<string, LucideIcon> = {
-  ruler: Ruler,
-  anchor: Anchor,
-  music: Music,
-};
+const trendingReels = [
+  { id: 'tr1', title: 'Split-screen comparisons surge', thumbnailUrl: '/reels/winning_twins_3.jpg', insight: '2.3x more saves this week' },
+  { id: 'tr2', title: '"Stop scrolling" hooks win', thumbnailUrl: '/reels/what_winners_do_2.jpg', insight: 'Outperform by 40%' },
+  { id: 'tr3', title: 'Lo-fi beats + voiceover', thumbnailUrl: '/reels/find_twins_3.jpg', insight: 'Top audio combo this week' },
+  { id: 'tr4', title: 'Quick transitions dominate', thumbnailUrl: '/reels/winning_twins_5.jpg', insight: '3x higher completion rate' },
+  { id: 'tr5', title: 'Text overlay trends up', thumbnailUrl: '/reels/what_winners_do_3.jpg', insight: 'Bold captions boost 28%' },
+] as const;
 
 export function NichePulse() {
-  const { user, isPro } = useUser();
+  const { user } = useUser();
   const niche = user?.niche ?? 'ecommerce';
   const nicheLabel = nicheDisplayNames[niche] ?? niche;
 
@@ -28,43 +30,49 @@ export function NichePulse() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.3 }}
     >
-      <h2 className="text-lg font-semibold text-ink mb-4">
-        <Radio className="w-5 h-5 inline mr-1" /> What&apos;s working in {nicheLabel} this week
-      </h2>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="text-sm font-semibold text-ink flex items-center gap-2">
+          <Radio className="w-4 h-4" />
+          What&apos;s working this week in {nicheLabel}
+          <span className="w-2 h-2 rounded-full bg-red-dark animate-pulse" />
+        </h2>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {mockNicheInsights.map((insight, index) => {
-          const isLocked = !isPro && index === 2;
-
-          return (
-            <div
-              key={insight.id}
-              className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col relative overflow-hidden"
-            >
-              {isLocked && (
-                <div className="absolute inset-0 bg-card/80 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-4 text-center">
-                  <span className="text-sm font-medium text-ink mb-1">
-                    Unlock all niche insights
-                  </span>
-                  <span className="text-xs text-lilac-dark font-medium">
-                    with Pro <ArrowRight className="w-3 h-3 inline ml-0.5" />
-                  </span>
-                </div>
-              )}
-              <div className="flex items-center gap-2 mb-3">
-                {(() => {
-                  const IconComponent = insightIconMap[insight.icon];
-                  return IconComponent ? <IconComponent className="w-5 h-5 text-ink-light" /> : null;
-                })()}
-                <span className="text-xs font-medium text-ink-light uppercase tracking-wider">
-                  {insight.category}
-                </span>
-              </div>
-              <h3 className="text-sm font-semibold text-ink mb-2">{insight.title}</h3>
-              <p className="text-xs text-ink-light leading-relaxed">{insight.description}</p>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-start">
+        {trendingReels.map((reel) => (
+          <div
+            key={reel.id}
+            className="bg-card rounded-xl border border-ink/10 shadow-sm overflow-hidden flex flex-col group hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer"
+          >
+            <div className="relative aspect-[3/4] overflow-hidden">
+              <img
+                src={reel.thumbnailUrl}
+                alt={reel.title}
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                referrerPolicy="no-referrer"
+              />
             </div>
-          );
-        })}
+            <div className="p-2.5">
+              <h3 className="text-xs font-semibold text-ink line-clamp-1 mb-0.5">{reel.title}</h3>
+              <p className="text-[11px] text-ink-light">{reel.insight}</p>
+            </div>
+          </div>
+        ))}
+
+        {/* Build a Video CTA */}
+        <Link
+          to="/ideas"
+          className="col-span-2 sm:col-span-1 rounded-xl border-2 border-dashed border-amber-dark/30 flex flex-col items-center justify-center gap-2 group hover:border-amber-dark/60 hover:bg-amber/5 transition-all cursor-pointer aspect-[3/4]"
+        >
+          <div
+            className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform"
+            style={{ background: 'linear-gradient(135deg, #F59E0B, #EA580C)' }}
+          >
+            <Video className="w-5 h-5" />
+          </div>
+          <span className="font-heading font-semibold text-sm text-amber-dark">Build a Video</span>
+          <span className="text-xs text-ink-light">Get AI ideas</span>
+        </Link>
       </div>
     </motion.div>
   );

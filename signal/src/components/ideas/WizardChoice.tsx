@@ -10,7 +10,7 @@ interface WizardChoiceProps {
 export function WizardChoice({ onSelect }: WizardChoiceProps) {
   return (
     <div className="mx-auto max-w-lg px-4 py-8">
-      <h2 className="mb-2 text-center font-serif text-2xl font-bold text-ink">
+      <h2 className="mb-2 text-center font-heading text-2xl font-bold text-ink">
         Create a New Idea
       </h2>
       <p className="mb-8 text-center text-sm text-ink-light">
@@ -23,10 +23,11 @@ export function WizardChoice({ onSelect }: WizardChoiceProps) {
           onClick={() => onSelect('generate')}
           whileHover={{ y: -4, boxShadow: '0 8px 24px rgba(168,85,247,0.15)' }}
           transition={{ duration: 0.2 }}
-          className="flex cursor-pointer flex-col items-center gap-4 rounded-2xl border border-lilac/30 bg-card p-8 text-center transition-colors hover:border-lilac-dark/40"
+          className="relative flex cursor-pointer flex-col items-center gap-4 rounded-2xl border-2 bg-card p-8 text-center hover:shadow-lg hover:-translate-y-1 transition-all"
+          style={{ borderImage: 'linear-gradient(135deg, #A855F7, #6366F1) 1' }}
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-lilac/30">
-            <Sparkles className="h-7 w-7 text-lilac-dark" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}>
+            <Sparkles className="h-7 w-7 text-white" />
           </div>
           <div>
             <h3 className="text-base font-semibold text-ink">
@@ -36,6 +37,9 @@ export function WizardChoice({ onSelect }: WizardChoiceProps) {
               AI creates an idea based on your preferences
             </p>
           </div>
+          <span className="absolute -top-2.5 right-4 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white" style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}>
+            Recommended
+          </span>
         </motion.button>
 
         <motion.button
@@ -43,7 +47,7 @@ export function WizardChoice({ onSelect }: WizardChoiceProps) {
           onClick={() => onSelect('manual')}
           whileHover={{ y: -4, boxShadow: '0 8px 24px rgba(251,191,36,0.15)' }}
           transition={{ duration: 0.2 }}
-          className="flex cursor-pointer flex-col items-center gap-4 rounded-2xl border border-amber/30 bg-card p-8 text-center transition-colors hover:border-amber-dark/40"
+          className="flex cursor-pointer flex-col items-center gap-4 rounded-2xl border border-amber/30 bg-card p-8 text-center hover:shadow-lg hover:-translate-y-1 transition-all hover:border-amber-dark/40"
         >
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amber/20">
             <Lightbulb className="h-7 w-7 text-amber-dark" />

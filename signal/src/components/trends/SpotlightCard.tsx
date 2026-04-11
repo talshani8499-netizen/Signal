@@ -34,7 +34,8 @@ export function SpotlightCard({ trend, onSelect }: SpotlightCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       whileHover={{ y: -4 }}
-      className="group cursor-pointer overflow-hidden rounded-2xl border border-lilac/30 bg-gradient-to-br from-lilac/20 via-card to-lilac/10 p-6 shadow-sm transition-shadow hover:shadow-lg md:p-8"
+      style={{ boxShadow: '0 4px 24px rgba(0, 0, 0, 0.06)' }}
+      className="group cursor-pointer overflow-hidden rounded-2xl border border-lilac/30 bg-gradient-to-br from-lilac/20 via-card to-lilac/10 p-6 transition-shadow hover:shadow-lg md:p-8"
       onClick={() => onSelect(trend.id)}
     >
       <div className="flex flex-wrap items-center gap-3">
@@ -57,7 +58,7 @@ export function SpotlightCard({ trend, onSelect }: SpotlightCardProps) {
         </span>
       </div>
 
-      <h2 className="mt-4 text-xl font-serif font-bold text-ink md:text-2xl">
+      <h2 className="mt-4 text-xl font-heading font-bold text-ink md:text-2xl">
         {trend.title}
       </h2>
 

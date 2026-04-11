@@ -40,11 +40,11 @@ function LiveHeroInput() {
     <motion.form
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.6, type: 'spring', bounce: 0.3 }}
+      transition={{ duration: 0.3, delay: 0.15, type: 'spring', bounce: 0.3 }}
       onSubmit={handleSubmit}
       className="w-full max-w-2xl mx-auto"
     >
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col sm:flex-row gap-3 rounded-2xl transition-shadow focus-within:shadow-[0_0_0_3px_rgba(168,85,247,0.15)]">
         <input
           type="url"
           value={url}
@@ -56,7 +56,8 @@ function LiveHeroInput() {
         />
         <button
           type="submit"
-          className="bg-ink text-warm-bg px-8 py-4 rounded-2xl font-medium hover:bg-ink/90 transition-colors whitespace-nowrap shadow-sm"
+          className="px-8 py-4 rounded-2xl font-semibold text-white hover:opacity-90 transition-colors whitespace-nowrap shadow-sm"
+          style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}
         >
           Analyze
         </button>
@@ -82,26 +83,18 @@ export function HeroSection() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0 }}
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
+            transition={{ duration: 0.4, delay: 0 }}
+            className="font-heading font-bold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-tight"
           >
-            Your next viral reel is
-          </motion.h1>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
-          >
-            one analysis away.
+            Stop posting blind.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.5 }}
+            transition={{ duration: 0.3, delay: 0.1 }}
             className="text-lg text-ink-light max-w-xl mx-auto"
           >
-            Stop posting blind. Start posting what actually wins.
+            See what actually wins in your niche. 14,000+ reels analyzed.
           </motion.p>
         </div>
 
@@ -110,7 +103,7 @@ export function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
+            transition={{ duration: 0.3, delay: 0.15 }}
           >
             <DualCTA variant="hero" />
           </motion.div>
@@ -122,7 +115,7 @@ export function HeroSection() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.9 }}
+          transition={{ duration: 0.3, delay: 0.2 }}
           className="text-sm text-ink-light"
         >
           {trustLine}
@@ -132,7 +125,7 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 1.1 }}
+          transition={{ duration: 0.3, delay: 0.2 }}
           className="flex justify-center"
         >
           <AvatarRow count={socialProofText} />

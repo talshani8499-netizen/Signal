@@ -22,14 +22,29 @@ export function ProPaywall({ onGoBack }: ProPaywallProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="flex min-h-[80vh] items-center justify-center px-4"
+      className="relative flex min-h-[80vh] items-center justify-center px-4"
     >
-      <div className="w-full max-w-md text-center">
+      {/* Blurred preview content behind the paywall */}
+      <div className="pointer-events-none absolute inset-0 flex items-start justify-center overflow-hidden select-none blur-sm opacity-40 pt-16">
+        <div className="flex gap-4 px-8 w-full max-w-5xl">
+          {['New Ideas', 'Draft', 'Approved', 'In Production'].map((col) => (
+            <div key={col} className="flex-1 rounded-2xl bg-card/80 p-3">
+              <div className="mb-3 text-sm font-semibold text-ink-light">{col}</div>
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="mb-2 rounded-xl bg-warm-bg p-4 h-24" />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Overlay card */}
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-ink/10 bg-card/95 p-8 text-center shadow-xl backdrop-blur-sm">
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-lilac/30">
           <Lock className="h-8 w-8 text-lilac-dark" />
         </div>
 
-        <h2 className="mb-2 font-serif text-2xl font-bold text-ink">
+        <h2 className="mb-2 font-heading text-2xl font-bold text-ink">
           Reel Blueprints is a Pro Feature
         </h2>
         <p className="mb-8 text-sm text-ink-light">
@@ -51,10 +66,15 @@ export function ProPaywall({ onGoBack }: ProPaywallProps) {
         <button
           type="button"
           onClick={() => navigate('/#pricing')}
-          className="w-full cursor-pointer rounded-xl bg-lilac-dark px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-lilac-dark/90"
+          style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}
+          className="w-full cursor-pointer rounded-xl px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           Upgrade to Pro
         </button>
+
+        <p className="mt-3 text-xs text-ink-light/70">
+          One brand deal pays for 3 years of Signal Pro
+        </p>
 
         <button
           type="button"

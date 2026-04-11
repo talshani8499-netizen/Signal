@@ -1,35 +1,9 @@
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
-import { Flame, Trophy, Clapperboard, ArrowRight } from 'lucide-react';
-import { mockStreak, mockRecentAnalyses } from '@/src/data/mockDashboardData';
+import { Trophy, Clapperboard, ArrowRight } from 'lucide-react';
+import { mockRecentAnalyses } from '@/src/data/mockDashboardData';
 import { PercentileBadge } from '@/src/components/shared/PercentileBadge';
 import { ProGate } from '@/src/components/shared/ProGate';
-
-function StreakCard() {
-  const { weeks, targetWeeks } = mockStreak;
-  const dots = Array.from({ length: targetWeeks }, (_, i) => i < weeks);
-
-  return (
-    <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col">
-      <h3 className="text-sm font-semibold text-ink mb-3">
-        <Flame className="w-4 h-4 inline mr-1" /> {weeks}-week streak
-      </h3>
-      <div className="flex items-center gap-2 mb-3">
-        {dots.map((filled, i) => (
-          <span
-            key={i}
-            className={`w-3 h-3 rounded-full ${
-              filled ? 'bg-lilac-dark' : 'bg-ink/15'
-            }`}
-          />
-        ))}
-      </div>
-      <p className="text-xs text-ink-light mt-auto">
-        Analyze weekly to keep your streak going
-      </p>
-    </div>
-  );
-}
 
 function BestResultCard() {
   const best = mockRecentAnalyses.reduce((prev, curr) =>
@@ -37,7 +11,13 @@ function BestResultCard() {
   );
 
   return (
-    <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col">
+    <div
+      className="bg-card rounded-2xl border shadow-sm p-4 flex flex-col flex-1"
+      style={{
+        borderColor: 'rgba(16, 185, 129, 0.3)',
+        boxShadow: '0 0 20px rgba(16, 185, 129, 0.08)',
+      }}
+    >
       <h3 className="text-sm font-semibold text-ink mb-3">
         <Trophy className="w-4 h-4 inline mr-1" /> Your Best Result
       </h3>
@@ -45,7 +25,7 @@ function BestResultCard() {
         <img
           src={best.thumbnailUrl}
           alt={best.title}
-          className="w-12 h-12 rounded-lg object-cover"
+          className="w-16 h-16 rounded-xl object-cover shadow-sm"
           referrerPolicy="no-referrer"
         />
         <div className="min-w-0">
@@ -72,20 +52,23 @@ function BlueprintCard() {
         <button
           type="button"
           onClick={() => navigate('/#pricing')}
-          className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center justify-center text-center opacity-80 w-full cursor-pointer hover:opacity-100 transition-opacity"
+          className="bg-card rounded-2xl border border-lilac/30 shadow-sm p-4 flex flex-col items-center justify-center text-center w-full cursor-pointer hover:border-lilac-dark/30 hover:shadow-md transition-all flex-1 relative overflow-hidden"
         >
-          <Clapperboard className="w-7 h-7 text-ink-light mb-2" />
-          <h3 className="text-sm font-semibold text-ink mb-1">Build a Blueprint</h3>
-          <p className="text-xs text-ink-light mb-3">
-            Unlock Reel Blueprints with Pro
-          </p>
-          <span className="text-xs font-medium text-lilac-dark inline-flex items-center gap-1">
-            Upgrade to Pro <ArrowRight className="w-3 h-3" />
-          </span>
+          <div className="absolute inset-0 opacity-[0.03]" style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }} />
+          <div className="relative">
+            <Clapperboard className="w-7 h-7 text-lilac-dark mb-2 mx-auto" />
+            <h3 className="text-sm font-semibold text-ink mb-1">Build a Blueprint</h3>
+            <p className="text-xs text-ink-light mb-3">
+              Unlock Reel Blueprints with Pro
+            </p>
+            <span className="text-xs font-medium text-white inline-flex items-center gap-1 px-3 py-1 rounded-full" style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}>
+              Upgrade to Pro <ArrowRight className="w-3 h-3" />
+            </span>
+          </div>
         </button>
       }
     >
-      <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center justify-center text-center">
+      <div className="bg-card rounded-2xl border border-ink/10 shadow-sm p-4 flex flex-col items-center justify-center text-center flex-1">
         <Clapperboard className="w-7 h-7 text-ink-light mb-2" />
         <h3 className="text-sm font-semibold text-ink mb-1">Build a Blueprint</h3>
         <p className="text-xs text-ink-light mb-3">
@@ -109,9 +92,8 @@ export function StreakSection() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.1 }}
-      className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+      className="flex flex-col gap-3 h-full"
     >
-      <StreakCard />
       <BestResultCard />
       <BlueprintCard />
     </motion.div>

@@ -8,7 +8,7 @@ export function FounderConfirmation() {
       transition={{ duration: 0.4 }}
       className="text-center space-y-4 py-4"
     >
-      <p className="text-2xl font-serif font-bold">
+      <p className="text-2xl font-heading font-bold">
         You're a Founder. This means the world to us.
       </p>
       <p className="text-ink-light max-w-md mx-auto">

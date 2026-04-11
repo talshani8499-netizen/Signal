@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import { Link as LinkIcon, ArrowRight } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
@@ -52,12 +52,12 @@ export function UploadState({ onAnalyze }: UploadStateProps) {
     >
       {/* Free analyses badge */}
       {!isPro && (
-        <div className="absolute -top-4 right-0 bg-lilac text-lilac-dark text-xs font-semibold px-3 py-1 rounded-full">
+        <div className="absolute -top-4 right-0 bg-lilac/20 text-lilac-dark text-xs font-semibold px-3 py-1 rounded-full">
           {freeAnalysesRemaining} free {freeAnalysesRemaining === 1 ? 'analysis' : 'analyses'} remaining
         </div>
       )}
 
-      <h1 className="text-3xl md:text-5xl font-serif font-bold tracking-tight mb-4">
+      <h1 className="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-4">
         Analyze your reel
       </h1>
       <p className="text-lg text-ink-light mb-10">
@@ -82,6 +82,14 @@ export function UploadState({ onAnalyze }: UploadStateProps) {
         >
           Analyze <ArrowRight className="w-4 h-4" />
         </button>
+      </div>
+
+      {/* Platform recognition */}
+      <div className="text-xs text-ink-light/60 flex items-center justify-center gap-3 mt-4">
+        <span>Works with</span>
+        <span className="px-2 py-0.5 rounded bg-ink/5">Instagram</span>
+        <span className="px-2 py-0.5 rounded bg-ink/5">TikTok</span>
+        <span className="px-2 py-0.5 rounded bg-ink/5">YouTube</span>
       </div>
     </motion.div>
   );

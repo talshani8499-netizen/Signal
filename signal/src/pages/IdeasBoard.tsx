@@ -1,15 +1,17 @@
 import { useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useUser } from '@/src/contexts/UserContext';
 import { ProGate } from '@/src/components/shared/ProGate';
 import { ProPaywall } from '@/src/components/ideas/ProPaywall';
 import { KanbanBoard } from '@/src/components/ideas/KanbanBoard';
 import { IdeaDetail } from '@/src/components/ideas/IdeaDetail';
 import { IdeaWizard } from '@/src/components/ideas/IdeaWizard';
+import { DashboardLayout } from '@/src/components/dashboard/DashboardLayout';
+import type { DashboardTab } from '@/src/components/dashboard/types';
 import { mockIdeas } from '@/src/data/mockIdeasData';
 import type { VideoIdea, IdeaStatus } from '@/src/types/VideoIdea';
-import { useNavigate } from 'react-router-dom';
 
 type ViewState = 'board' | 'detail' | 'wizard';
 
@@ -68,12 +70,19 @@ export default function IdeasBoard() {
     navigate(-1);
   }, [navigate]);
 
+  const handleTabChange = useCallback((tab: DashboardTab) => {
+    if (tab === 'new') { navigate('/analyze'); return; }
+    if (tab === 'trends') { navigate('/trends'); return; }
+    navigate(tab === 'home' ? '/dashboard' : `/dashboard?tab=${tab}`);
+  }, [navigate]);
+
   return (
+    <DashboardLayout activeTab="home" onTabChange={handleTabChange}>
     <ProGate
       featureName="Reel Blueprints"
       fallback={<ProPaywall onGoBack={handleGoBack} />}
     >
-      <div className="min-h-screen bg-warm-bg">
+      <div>
         <AnimatePresence mode="wait">
           {viewState === 'board' && (
             <motion.div
@@ -87,7 +96,7 @@ export default function IdeasBoard() {
               <div className="mx-auto max-w-7xl px-4 pt-8 pb-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h1 className="font-serif text-3xl font-bold text-ink">
+                    <h1 className="font-heading text-3xl font-bold text-ink">
                       Reel Blueprints
                     </h1>
                     <p className="mt-1 text-sm text-ink-light">
@@ -156,5 +165,6 @@ export default function IdeasBoard() {
         </AnimatePresence>
       </div>
     </ProGate>
+    </DashboardLayout>
   );
 }

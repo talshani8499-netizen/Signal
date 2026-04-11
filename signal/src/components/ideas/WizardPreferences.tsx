@@ -95,7 +95,7 @@ export function WizardPreferences({
         Back
       </button>
 
-      <h2 className="mb-1 font-serif text-2xl font-bold text-ink">
+      <h2 className="mb-1 font-heading text-2xl font-bold text-ink">
         Set Your Preferences
       </h2>
       <p className="mb-8 text-sm text-ink-light">

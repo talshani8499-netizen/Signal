@@ -14,10 +14,10 @@ const FREE_FEATURES = [
 
 const PRO_FEATURES = [
   'Unlimited analyses',
-  'Full insights & patterns',
-  'Video Ideas Board',
-  'Niche trends dashboard',
-  'Analysis history',
+  'Full insights & patterns \u2014 see exactly what top 5% creators do differently',
+  'Video Ideas Board \u2014 never run out of winning content ideas',
+  'Niche trends dashboard \u2014 spot what\u2019s rising before competitors',
+  'Analysis history \u2014 track your growth over time',
 ] as const;
 
 const FAQS = [
@@ -59,18 +59,22 @@ function PricingCard({
     <div
       className={`bg-card rounded-2xl border shadow-sm p-8 flex flex-col gap-6 relative ${
         highlighted
-          ? 'border-lilac-dark/40 shadow-md'
+          ? 'border-2 border-lilac-dark/40 shadow-md'
           : 'border-ink/10'
       }`}
+      style={highlighted ? { boxShadow: '0 0 40px rgba(168, 85, 247, 0.06)' } : undefined}
     >
       {highlighted && (
-        <div className="absolute top-0 right-0 bg-lilac-dark text-white text-xs font-semibold px-3 py-1 rounded-bl-xl rounded-tr-2xl">
+        <div
+          className="absolute top-0 right-0 text-white text-xs font-semibold px-3 py-1 rounded-bl-xl rounded-tr-2xl"
+          style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}
+        >
           POPULAR
         </div>
       )}
 
       <div className="space-y-1">
-        <h3 className="font-serif text-xl font-semibold">{title}</h3>
+        <h3 className="font-heading text-xl font-semibold">{title}</h3>
         <p className="font-mono text-3xl font-bold">{price}</p>
       </div>
 
@@ -158,7 +162,7 @@ export function PricingSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="font-serif text-4xl md:text-5xl font-bold text-center max-w-2xl mx-auto leading-tight"
+          className="font-heading text-4xl md:text-5xl font-bold text-center max-w-2xl mx-auto leading-tight"
         >
           Start free. Grow faster. Go Pro when you're ready.
         </motion.h2>
@@ -175,6 +179,7 @@ export function PricingSection() {
             price="$0"
             features={[...FREE_FEATURES]}
             ctaLabel="Analyze Your First Reel \u2014 Free"
+            note="No credit card required"
             onCTAClick={() => {
               track('cta_clicked', { section: 'pricing', plan: 'free' });
               navigate('/analyze');

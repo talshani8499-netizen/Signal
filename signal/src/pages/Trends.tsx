@@ -1,6 +1,9 @@
 import { useState, useCallback, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { TrendingUp, Clock } from 'lucide-react';
+import { DashboardLayout } from '@/src/components/dashboard/DashboardLayout';
+import type { DashboardTab } from '@/src/components/dashboard/types';
 import { NicheSelector } from '@/src/components/trends/NicheSelector';
 import type { NicheOption } from '@/src/components/trends/NicheSelector';
 import { TrendsFeed } from '@/src/components/trends/TrendsFeed';
@@ -75,29 +78,37 @@ export default function Trends() {
     setSelectedNiche(niche);
   }, []);
 
+  const navTo = useNavigate();
+  const handleTabChange = useCallback((tab: DashboardTab) => {
+    if (tab === 'new') { navTo('/analyze'); return; }
+    if (tab === 'trends') return; // already here
+    navTo(tab === 'home' ? '/dashboard' : `/dashboard?tab=${tab}`);
+  }, [navTo]);
+
   return (
-    <div className="min-h-screen bg-warm-bg">
-      <div className="mx-auto max-w-5xl px-4 py-8 md:px-6 lg:px-8">
+    <DashboardLayout activeTab="trends" onTabChange={handleTabChange}>
+      <>
         {/* Page Header */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-4"
         >
-          <div className="flex items-center gap-3">
-            <TrendingUp className="h-7 w-7 text-lilac-dark" />
-            <h1 className="text-2xl font-serif font-bold text-ink md:text-3xl">
-              Niche Trends
-            </h1>
-          </div>
-          <div className="flex items-center gap-4">
-            <NicheSelector selected={selectedNiche} onSelect={handleSelectNiche} />
-            <span className="inline-flex items-center gap-1 text-xs text-ink-light">
-              <Clock className="h-3.5 w-3.5" />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <TrendingUp className="h-7 w-7 text-lilac-dark" />
+              <h1 className="font-heading font-bold text-2xl md:text-3xl text-ink">
+                Niche Trends
+                <span className="inline-flex items-center gap-1.5 ml-2"><span className="w-2 h-2 rounded-full bg-red-dark animate-pulse" /><span className="text-xs font-medium text-red-dark">Live</span></span>
+              </h1>
+            </div>
+            <span className="inline-flex items-center gap-1 rounded-full bg-card px-3 py-1 text-xs font-medium text-ink shadow-sm border border-ink/10">
+              <Clock className="h-3.5 w-3.5 text-green-dark" />
               Updated 2h ago
             </span>
           </div>
+          <NicheSelector selected={selectedNiche} onSelect={handleSelectNiche} />
         </motion.div>
 
         {/* Feed */}
@@ -112,16 +123,16 @@ export default function Trends() {
             onSelectTrend={handleSelectTrend}
           />
         </div>
-      </div>
 
-      {/* Trend Detail Modal */}
-      <TrendDetailView
-        trend={selectedTrendDetail}
-        onClose={handleCloseTrendDetail}
-      />
+        {/* Trend Detail Modal */}
+        <TrendDetailView
+          trend={selectedTrendDetail}
+          onClose={handleCloseTrendDetail}
+        />
 
-      {/* Sticky upgrade bar for mobile free users */}
-      {!isPro && <TrendsStickyBar />}
-    </div>
+        {/* Sticky upgrade bar for mobile free users */}
+        {!isPro && <TrendsStickyBar />}
+      </>
+    </DashboardLayout>
   );
 }

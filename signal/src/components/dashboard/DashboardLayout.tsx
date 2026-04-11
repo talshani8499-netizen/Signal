@@ -11,11 +11,11 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({ activeTab, onTabChange, children }: DashboardLayoutProps) {
   return (
-    <div className="flex min-h-[calc(100vh-80px)]">
+    <div className="flex h-screen">
       <Sidebar activeTab={activeTab} onTabChange={onTabChange} />
 
-      <div className="flex-1 overflow-y-auto pb-24 lg:pb-8">
-        <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 lg:py-10">
+      <div className="flex-1 overflow-y-auto pb-24 lg:pb-6">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-4 lg:py-6">
           {children}
         </div>
       </div>

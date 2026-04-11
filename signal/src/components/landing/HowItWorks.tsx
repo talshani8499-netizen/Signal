@@ -12,6 +12,7 @@ const STEPS = [
     number: '1',
     icon: LinkIcon,
     title: 'Paste Your Link',
+    time: '~5 sec',
     description:
       "Paste any Instagram, TikTok, or YouTube link. That's it.",
   },
@@ -19,6 +20,7 @@ const STEPS = [
     number: '2',
     icon: Network,
     title: 'Signal Finds Your Twins',
+    time: '~20 sec',
     description:
       "We search 14,000+ reels in your niche. We find the ones that look like yours \u2014 the winners AND the losers.",
   },
@@ -26,6 +28,7 @@ const STEPS = [
     number: '3',
     icon: Eye,
     title: 'See What Winners Do Differently',
+    time: 'Instant',
     description:
       'Side-by-side proof. Specific insights. Exactly what to change in your next reel.',
   },
@@ -50,9 +53,9 @@ export function HowItWorks() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="font-serif text-4xl md:text-5xl font-bold text-center"
+          className="font-heading text-4xl md:text-5xl font-bold text-center"
         >
-          Paste. Analyze. Know.
+          30 seconds. 3 steps. Real answers.
         </motion.h2>
 
         {/* 3-step cards */}
@@ -67,7 +70,15 @@ export function HowItWorks() {
                 transition={{ duration: 0.5, delay: 0.2 + i * 0.15 }}
                 className="bg-card rounded-2xl border border-ink/10 shadow-sm p-8 space-y-4 text-center"
               >
-                <span className="font-mono text-4xl font-bold text-lilac-dark">
+                <span
+                  className="text-6xl md:text-7xl font-heading font-bold"
+                  style={{
+                    background: 'linear-gradient(135deg, #A855F7, #6366F1)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
                   {step.number}
                 </span>
                 <div className="flex justify-center">
@@ -75,8 +86,9 @@ export function HowItWorks() {
                     <Icon className="w-6 h-6 text-lilac-dark" />
                   </div>
                 </div>
-                <h3 className="font-serif text-lg font-semibold">
+                <h3 className="font-heading text-lg font-semibold">
                   {step.title}
+                  <span className="text-xs font-medium text-lilac-dark bg-lilac/20 px-2 py-0.5 rounded-full ml-2">{step.time}</span>
                 </h3>
                 <p className="text-sm text-ink-light">{step.description}</p>
               </motion.div>

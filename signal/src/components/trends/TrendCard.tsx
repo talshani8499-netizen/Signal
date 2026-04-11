@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Flame, TrendingUp, Clock, Sparkles, Minus } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { NicheBadge } from '@/src/components/shared/NicheBadge';
 import { useUser } from '@/src/contexts/UserContext';
@@ -82,7 +83,7 @@ export function TrendCardComponent({ trend, onSelect }: TrendCardProps) {
         ))}
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 flex items-center justify-between">
         {isPro ? (
           <button
             type="button"
@@ -93,6 +94,13 @@ export function TrendCardComponent({ trend, onSelect }: TrendCardProps) {
         ) : (
           <UpgradeNudge />
         )}
+        <Link
+          to="/analyze"
+          onClick={(e) => e.stopPropagation()}
+          className="text-xs font-medium text-lilac-dark hover:text-lilac-hover transition-colors cursor-pointer"
+        >
+          Try this trend &rarr;
+        </Link>
       </div>
     </motion.div>
   );

@@ -57,6 +57,7 @@ export function StickyBottomBar() {
           className="fixed bottom-0 inset-x-0 z-50 lg:hidden"
         >
           <div className="bg-warm-bg/80 backdrop-blur-xl border-t border-ink/10 px-4 py-3 safe-area-inset-bottom">
+            <p className="text-xs text-ink-light text-center mb-1.5">Free &mdash; no account needed</p>
             <button
               onClick={handleClick}
               className="w-full bg-ink text-warm-bg py-3.5 rounded-full font-medium text-sm hover:bg-ink/90 transition-colors"

@@ -1,5 +1,6 @@
+import React from 'react';
 import { motion } from 'motion/react';
-import { Trophy, AlertTriangle, Heart } from 'lucide-react';
+import { Trophy, AlertTriangle, Heart, TrendingUp } from 'lucide-react';
 import { AnimatedCounter } from '@/src/components/shared/AnimatedCounter';
 import type { AnalysisResult } from '@/src/types/Analysis';
 
@@ -21,6 +22,12 @@ function getArcColor(percentile: number): string {
   if (percentile >= 80) return 'var(--color-green-dark)';
   if (percentile <= 20) return 'var(--color-red-dark)';
   return 'var(--color-amber-dark)';
+}
+
+function getArcGlow(percentile: number): React.CSSProperties {
+  if (percentile >= 80) return { filter: 'drop-shadow(0 0 6px rgba(16, 185, 129, 0.3))' };
+  if (percentile <= 20) return { filter: 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.3))' };
+  return { filter: 'drop-shadow(0 0 6px rgba(245, 158, 11, 0.3))' };
 }
 
 function PercentileGauge({ percentile }: { readonly percentile: number }) {
@@ -53,6 +60,7 @@ function PercentileGauge({ percentile }: { readonly percentile: number }) {
         strokeLinecap="round"
         strokeDasharray={`${progress} ${circumference}`}
         className="transition-all duration-1000 ease-out"
+        style={getArcGlow(percentile)}
       />
     </svg>
   );
@@ -80,7 +88,7 @@ export function ScoreCards({ result }: ScoreCardsProps) {
       {/* HERO: Percentile Rank — spans 2 cols on mobile */}
       <div className="col-span-2 bg-card rounded-2xl border border-ink/10 shadow-sm p-5 flex flex-col items-center text-center">
         <PercentileGauge percentile={result.percentileRank} />
-        <div className={`text-3xl font-bold font-mono ${percentileColor} -mt-2`}>
+        <div className="inline-flex items-center bg-gradient-to-r from-lilac-dark to-blue-dark text-white px-4 py-2 rounded-full font-heading font-bold text-lg -mt-2">
           <AnimatedCounter
             value={100 - result.percentileRank}
             suffix="%"
@@ -124,6 +132,12 @@ export function ScoreCards({ result }: ScoreCardsProps) {
         <div className="w-px h-10 bg-ink/10" />
         <div className="text-sm text-ink-light">
           Niche avg: <span className="font-mono font-medium text-ink">{result.nicheAvgLikeRate}%</span>
+          {result.predictedLikeRate > result.nicheAvgLikeRate && (
+            <span className="ml-2 text-green-dark font-semibold inline-flex items-center gap-0.5">
+              <TrendingUp className="w-3.5 h-3.5" />
+              +{(result.predictedLikeRate - result.nicheAvgLikeRate).toFixed(1)}%
+            </span>
+          )}
         </div>
       </div>
     </motion.div>

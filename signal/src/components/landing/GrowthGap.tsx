@@ -12,10 +12,10 @@ const GUESSING_STEPS = [
 
 const SIGNAL_STEPS = [
   'Analyze your niche',
-  'See what winners do',
-  'Apply the patterns',
+  'See top 18% patterns',
+  'Apply 2 changes',
   'Post with confidence',
-  'Watch views climb',
+  '12K views',
 ] as const;
 
 function StepFlow({
@@ -56,7 +56,7 @@ export function GrowthGap() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="font-serif text-4xl md:text-5xl font-bold text-center max-w-3xl mx-auto leading-tight"
+          className="font-heading text-4xl md:text-5xl font-bold text-center max-w-3xl mx-auto leading-tight"
         >
           Every flopped reel is a week of growth you'll never get back.
         </motion.h2>
@@ -66,11 +66,11 @@ export function GrowthGap() {
           {/* LEFT — Guessing Game */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            animate={isInView ? { opacity: 0.6, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-card rounded-2xl border border-ink/10 shadow-sm p-8 space-y-6 opacity-80"
+            className="bg-card rounded-2xl border border-ink/10 shadow-sm p-8 space-y-6 grayscale"
           >
-            <h3 className="font-serif text-xl font-semibold flex items-center gap-2">
+            <h3 className="font-heading text-xl font-semibold flex items-center gap-2">
               <TrendingDown className="w-6 h-6" /> The Guessing Game
             </h3>
             <StepFlow steps={GUESSING_STEPS} accent="muted" />
@@ -85,9 +85,9 @@ export function GrowthGap() {
             initial={{ opacity: 0, x: 20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="bg-card rounded-2xl border border-green/30 shadow-sm p-8 space-y-6"
+            className="bg-card rounded-2xl border-2 border-green-dark/20 shadow-sm p-8 space-y-6"
           >
-            <h3 className="font-serif text-xl font-semibold flex items-center gap-2">
+            <h3 className="font-heading text-xl font-semibold flex items-center gap-2">
               <TrendingUp className="w-6 h-6" /> The Signal Way
             </h3>
             <StepFlow steps={SIGNAL_STEPS} accent="green" />

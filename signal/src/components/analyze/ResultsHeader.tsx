@@ -1,4 +1,5 @@
-import { Activity, Share2 } from 'lucide-react';
+import { Share2 } from 'lucide-react';
+import { SignalLogo } from '@/src/components/shared/SignalLogo';
 import { useNavigate } from 'react-router-dom';
 import { NicheBadge } from '@/src/components/shared/NicheBadge';
 import { track } from '@/src/lib/analytics';
@@ -25,10 +26,8 @@ export function ResultsHeader({ niche }: ResultsHeaderProps) {
       <div className="max-w-4xl mx-auto flex items-center justify-between">
         {/* Left: Logo */}
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-ink flex items-center justify-center text-warm-bg">
-            <Activity className="w-4 h-4" />
-          </div>
-          <span className="font-serif font-semibold text-lg tracking-tight">Signal</span>
+          <SignalLogo size="sm" />
+          <span className="font-heading font-semibold text-lg tracking-tight">Signal</span>
         </div>
 
         {/* Center: Niche badge */}

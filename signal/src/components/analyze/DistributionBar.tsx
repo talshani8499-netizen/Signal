@@ -32,7 +32,7 @@ export function DistributionBar({ percentile, niche, totalReels }: DistributionB
         <motion.div
           initial={{ left: '0%' }}
           animate={{ left: `${position}%` }}
-          transition={{ duration: 1, ease: 'easeOut', delay: 0.6 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.6 }}
           className="absolute -translate-x-1/2 flex flex-col items-center"
         >
           <div className="bg-ink text-warm-bg text-xs font-semibold px-2 py-1 rounded-md whitespace-nowrap">
@@ -44,9 +44,9 @@ export function DistributionBar({ percentile, niche, totalReels }: DistributionB
 
       {/* Distribution bar */}
       <div className="flex h-4 rounded-full overflow-hidden">
-        <div className="bg-red w-[20%]" />
-        <div className="bg-amber w-[60%]" />
-        <div className="bg-green w-[20%]" />
+        <div className="bg-gradient-to-r from-red-dark to-red w-[20%]" />
+        <div className="bg-gradient-to-r from-amber-dark to-amber w-[60%]" />
+        <div className="bg-gradient-to-r from-green-dark to-green w-[20%]" />
       </div>
 
       {/* Labels */}

@@ -53,7 +53,7 @@ export function WizardConcept({ onGenerate, onBack }: WizardConceptProps) {
         Back
       </button>
 
-      <h2 className="mb-1 font-serif text-2xl font-bold text-ink">
+      <h2 className="mb-1 font-heading text-2xl font-bold text-ink">
         Describe Your Idea
       </h2>
       <p className="mb-8 text-sm text-ink-light">

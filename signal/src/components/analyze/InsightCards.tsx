@@ -9,7 +9,7 @@ interface InsightCardsProps {
 export function InsightCards({ insights }: InsightCardsProps) {
   return (
     <div>
-      <h2 className="font-serif text-2xl font-bold text-ink mb-1">
+      <h2 className="font-heading text-2xl font-bold text-ink mb-1">
         What the data says about your reel
       </h2>
       <p className="text-ink-light text-sm mb-6">

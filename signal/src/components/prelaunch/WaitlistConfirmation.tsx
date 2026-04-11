@@ -8,7 +8,7 @@ export function WaitlistConfirmation() {
       transition={{ duration: 0.4 }}
       className="text-center space-y-4 py-4"
     >
-      <p className="text-2xl font-serif font-bold">You're on the list.</p>
+      <p className="text-2xl font-heading font-bold">You're on the list.</p>
       <p className="text-ink-light">
         We'll notify you the moment Signal goes live.
       </p>

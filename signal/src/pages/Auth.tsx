@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowRight, Activity, Lock, BarChart3 } from "lucide-react";
+import { ArrowRight, Lock, BarChart3 } from "lucide-react";
+import { SignalLogo } from "@/src/components/shared/SignalLogo";
 import { Marquee } from "@/components/ui/marquee";
 import InteractiveShowcase from "@/src/components/auth/InteractiveShowcase";
 import ReviewCard from "@/src/components/auth/ReviewCard";
@@ -178,9 +179,7 @@ export default function Auth() {
 
         <div className="relative z-10 flex justify-between items-start">
           <Link to="/" className="flex items-center gap-2 group w-max">
-            <div className="w-8 h-8 rounded-full bg-lilac-dark text-white flex items-center justify-center">
-              <Activity className="w-4 h-4" />
-            </div>
+            <SignalLogo size="md" />
             <span className="font-bold text-xl tracking-tight text-ink">
               SIGNAL
             </span>
@@ -215,9 +214,7 @@ export default function Auth() {
           {/* Mobile-only logo */}
           <motion.div {...fadeUp(0)} className="lg:hidden flex justify-center mb-6">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-lilac-dark text-white flex items-center justify-center">
-                <Activity className="w-4 h-4" />
-              </div>
+              <SignalLogo size="md" />
               <span className="font-bold text-xl tracking-tight text-ink">
                 SIGNAL
               </span>
@@ -226,7 +223,7 @@ export default function Auth() {
 
           {/* Headline */}
           <motion.div {...fadeUp(0.2)} className="mb-6 text-center">
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-ink mb-2">
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-ink mb-2">
               {headline}
             </h2>
             <p className="text-ink-light text-sm sm:text-base">{sub}</p>

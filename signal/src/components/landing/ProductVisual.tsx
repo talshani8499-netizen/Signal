@@ -24,7 +24,7 @@ function MockAnalysisCard() {
           <div className="space-y-2">
             <p className="text-sm text-ink-light font-medium">Verdict</p>
             <div className="bg-green/10 border border-green/20 rounded-xl px-4 py-3">
-              <p className="font-serif font-bold text-green-dark">
+              <p className="font-heading font-bold text-green-dark">
                 This reel has winner DNA &mdash; Top 18%
               </p>
             </div>
@@ -130,7 +130,7 @@ export function ProductVisual() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="font-serif text-4xl md:text-5xl font-bold text-center"
+          className="font-heading text-4xl md:text-5xl font-bold text-center"
         >
           This is what you get in 30 seconds.
         </motion.h2>

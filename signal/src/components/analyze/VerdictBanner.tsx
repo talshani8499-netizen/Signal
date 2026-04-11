@@ -62,9 +62,22 @@ function getVerdictIcon(verdict: VerdictType): React.ReactNode {
   }
 }
 
-export function VerdictBanner({ verdict }: VerdictBannerProps) {
+function getVerdictGlow(verdict: VerdictType): React.CSSProperties {
+  switch (verdict) {
+    case 'winner':
+      return { boxShadow: '0 0 30px rgba(16, 185, 129, 0.1)' };
+    case 'solid':
+      return { boxShadow: '0 0 30px rgba(245, 158, 11, 0.08)' };
+    default:
+      return {};
+  }
+}
+
+export function VerdictBanner({ verdict, percentile }: VerdictBannerProps) {
   const config = getVerdictConfig(verdict);
   const icon = getVerdictIcon(verdict);
+  const glowStyle = getVerdictGlow(verdict);
+  const displayPercentile = 100 - percentile;
 
   return (
     <motion.div
@@ -72,9 +85,11 @@ export function VerdictBanner({ verdict }: VerdictBannerProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
       className={`${config.bgColor} ${config.borderColor} border-l-4 rounded-2xl p-5 text-center bg-card shadow-sm`}
+      style={glowStyle}
     >
-      <p className={`text-lg md:text-xl font-bold ${config.textColor}`}>
+      <p className={`text-xl md:text-2xl font-heading font-bold ${config.textColor}`}>
         {icon} {config.message}
+        <span className="text-sm font-medium text-ink-light ml-2">Top {displayPercentile}%</span>
       </p>
     </motion.div>
   );

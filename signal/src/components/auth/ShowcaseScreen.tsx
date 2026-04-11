@@ -40,7 +40,7 @@ const AnalysisScreen: React.FC<{ readonly compact: boolean }> = ({ compact }) =>
 
   return (
     <div className="flex flex-col items-center gap-4 p-6">
-      <h3 className="text-lg font-serif font-bold text-ink">
+      <h3 className="text-lg font-heading font-bold text-ink">
         See what winners do differently
       </h3>
       <div className="flex items-center gap-4 w-full max-w-xs">
@@ -103,7 +103,7 @@ const TrendsScreen: React.FC<{ readonly compact: boolean }> = ({ compact }) => {
 
   return (
     <div className="flex flex-col items-center gap-4 p-6">
-      <h3 className="text-lg font-serif font-bold text-ink">
+      <h3 className="text-lg font-heading font-bold text-ink">
         Trends that are working right now
       </h3>
       <div className="flex flex-col gap-2.5 w-full max-w-xs">
@@ -169,7 +169,7 @@ const IdeasScreen: React.FC<{ readonly compact: boolean }> = ({ compact }) => {
 
   return (
     <div className="flex flex-col items-center gap-4 p-6">
-      <h3 className="text-lg font-serif font-bold text-ink">
+      <h3 className="text-lg font-heading font-bold text-ink">
         From idea to viral reel
       </h3>
       <div className="flex gap-2.5 w-full max-w-sm">

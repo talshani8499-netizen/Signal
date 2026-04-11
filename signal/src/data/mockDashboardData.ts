@@ -58,7 +58,7 @@ export const mockRecentAnalyses: readonly DashboardAnalysis[] = [
     niche: 'ecommerce',
     percentile: 88,
     date: '2 hours ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash1/400/300',
+    thumbnailUrl: '/reels/winning_twins_1.jpg',
   },
   {
     id: 'a2',
@@ -66,7 +66,7 @@ export const mockRecentAnalyses: readonly DashboardAnalysis[] = [
     niche: 'fitness',
     percentile: 45,
     date: 'Yesterday',
-    thumbnailUrl: 'https://picsum.photos/seed/dash2/400/300',
+    thumbnailUrl: '/reels/find_twins_1.jpg',
   },
   {
     id: 'a3',
@@ -74,7 +74,7 @@ export const mockRecentAnalyses: readonly DashboardAnalysis[] = [
     niche: 'beauty',
     percentile: 91,
     date: '3 days ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash3/400/300',
+    thumbnailUrl: '/reels/winning_twins_2.jpg',
   },
   {
     id: 'a4',
@@ -82,7 +82,7 @@ export const mockRecentAnalyses: readonly DashboardAnalysis[] = [
     niche: 'real-estate',
     percentile: 62,
     date: '1 week ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash4/400/300',
+    thumbnailUrl: '/reels/what_winners_do_1.jpg',
   },
   {
     id: 'a5',
@@ -90,7 +90,7 @@ export const mockRecentAnalyses: readonly DashboardAnalysis[] = [
     niche: 'food',
     percentile: 22,
     date: '1 week ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash5/400/300',
+    thumbnailUrl: '/reels/find_twins_2.jpg',
   },
 ];
 
@@ -150,7 +150,7 @@ export const mockAnalysesHistory: readonly DashboardAnalysis[] = [
     niche: 'ecommerce',
     percentile: 34,
     date: '2 weeks ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash6/400/300',
+    thumbnailUrl: '/reels/winning_twins_3.jpg',
   },
   {
     id: 'a7',
@@ -158,7 +158,7 @@ export const mockAnalysesHistory: readonly DashboardAnalysis[] = [
     niche: 'ecommerce',
     percentile: 88,
     date: '2 weeks ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash7/400/300',
+    thumbnailUrl: '/reels/what_winners_do_2.jpg',
   },
   {
     id: 'a8',
@@ -166,7 +166,7 @@ export const mockAnalysesHistory: readonly DashboardAnalysis[] = [
     niche: 'ecommerce',
     percentile: 71,
     date: '3 weeks ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash8/400/300',
+    thumbnailUrl: '/reels/find_twins_3.jpg',
   },
   {
     id: 'a9',
@@ -174,7 +174,7 @@ export const mockAnalysesHistory: readonly DashboardAnalysis[] = [
     niche: 'ecommerce',
     percentile: 55,
     date: '3 weeks ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash9/400/300',
+    thumbnailUrl: '/reels/winning_twins_4.jpg',
   },
   {
     id: 'a10',
@@ -182,7 +182,7 @@ export const mockAnalysesHistory: readonly DashboardAnalysis[] = [
     niche: 'ecommerce',
     percentile: 94,
     date: '1 month ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash10/400/300',
+    thumbnailUrl: '/reels/what_winners_do_3.jpg',
   },
   {
     id: 'a11',
@@ -190,6 +190,6 @@ export const mockAnalysesHistory: readonly DashboardAnalysis[] = [
     niche: 'ecommerce',
     percentile: 19,
     date: '1 month ago',
-    thumbnailUrl: 'https://picsum.photos/seed/dash11/400/300',
+    thumbnailUrl: '/reels/find_twins_4.jpg',
   },
 ];

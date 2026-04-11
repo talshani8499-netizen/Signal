@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -9,7 +9,7 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
   --color-warm-bg: #FAF9F6;
   --color-card: #FFFFFF;
@@ -45,6 +45,15 @@
   --duration-page: 400ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Glow & gradient effects */
+  --shadow-glow-brand: 0 0 30px rgba(168, 85, 247, 0.08);
+  --shadow-glow-win: 0 0 20px rgba(16, 185, 129, 0.08);
+  --shadow-glow-loss: 0 0 20px rgba(239, 68, 68, 0.08);
+  --shadow-elevated: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --gradient-brand: linear-gradient(135deg, #A855F7, #6366F1);
+  --gradient-win: linear-gradient(135deg, #10B981, #34D399);
+  --gradient-streak: linear-gradient(135deg, #F59E0B, #EF4444);
 
   /* Z-index scale */
   --z-dropdown: 10;

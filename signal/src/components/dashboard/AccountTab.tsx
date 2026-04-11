@@ -8,6 +8,7 @@ import {
   Gift,
   LogOut,
   ChevronRight,
+  Clapperboard,
 } from 'lucide-react';
 import { useUser } from '@/src/contexts/UserContext';
 
@@ -36,7 +37,7 @@ function getInitials(name: string): string {
 }
 
 export function AccountTab() {
-  const { user, isPro, setUser } = useUser();
+  const { user, isPro, freeAnalysesRemaining, setUser } = useUser();
   const navigate = useNavigate();
 
   const handleAction = useCallback(
@@ -68,23 +69,43 @@ export function AccountTab() {
       transition={{ duration: 0.4 }}
       className="flex flex-col gap-6"
     >
-      <h1 className="text-2xl font-serif font-bold tracking-tight">Account</h1>
+      <h1 className="text-2xl font-heading font-bold tracking-tight">Account</h1>
 
       {/* Upgrade card for free users */}
       {!isPro && (
-        <div className="bg-gradient-to-br from-lilac/30 to-lilac/10 rounded-2xl border border-lilac/30 p-6 text-center">
-          <h3 className="text-lg font-semibold text-ink mb-2">
-            Unlock the full Signal experience
-          </h3>
-          <p className="text-sm text-ink-light mb-4 max-w-md mx-auto">
-            Get unlimited analyses, full niche insights, Reel Blueprints, and more.
-          </p>
-          <Link
-            to="/#pricing"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-warm-bg font-semibold rounded-full hover:bg-ink/90 transition-transform hover:scale-105 active:scale-95 text-sm"
-          >
-            Upgrade to Pro
-          </Link>
+        <div
+          className="rounded-2xl p-[2px]"
+          style={{ background: 'linear-gradient(135deg, #A855F7, #6366F1)' }}
+        >
+          <div className="bg-card rounded-[14px] p-6 text-center">
+            <h3 className="text-lg font-semibold text-ink mb-2">
+              Unlock the full Signal experience
+            </h3>
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <Clapperboard className="w-4 h-4 text-ink-light" />
+              <span className="text-sm text-ink-light">
+                You've used {2 - (freeAnalysesRemaining ?? 0)} of 2 free analyses
+              </span>
+            </div>
+            <div className="w-full max-w-xs mx-auto h-2 rounded-full bg-ink/10 overflow-hidden mb-4">
+              <div
+                className="h-full rounded-full transition-all duration-500"
+                style={{
+                  width: `${((freeAnalysesRemaining ?? 0) / 2) * 100}%`,
+                  background: 'linear-gradient(135deg, #A855F7, #6366F1)',
+                }}
+              />
+            </div>
+            <p className="text-sm text-ink-light mb-4 max-w-md mx-auto">
+              Get unlimited analyses, full niche insights, Reel Blueprints, and more.
+            </p>
+            <Link
+              to="/#pricing"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-warm-bg font-semibold rounded-full hover:bg-ink/90 transition-transform hover:scale-105 active:scale-95 text-sm"
+            >
+              Upgrade to Pro
+            </Link>
+          </div>
         </div>
       )}
 

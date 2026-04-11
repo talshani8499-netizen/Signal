@@ -66,7 +66,7 @@ export function TrendDetailView({ trend, onClose }: TrendDetailProps) {
             </div>
           </div>
 
-          <h2 className="mt-4 text-xl font-serif font-bold text-ink md:text-2xl">
+          <h2 className="mt-4 text-xl font-heading font-bold text-ink md:text-2xl">
             {trend.title}
           </h2>
 
@@ -74,7 +74,7 @@ export function TrendDetailView({ trend, onClose }: TrendDetailProps) {
           <section className="mt-6">
             <div className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-green-dark" />
-              <h3 className="text-base font-bold text-ink">Why It's Trending</h3>
+              <h3 className="text-base font-heading font-bold text-ink">Why It's Trending</h3>
             </div>
             <p className={cn(
               'mt-2 text-sm leading-relaxed text-ink-light',
@@ -88,7 +88,7 @@ export function TrendDetailView({ trend, onClose }: TrendDetailProps) {
           <section className="mt-6">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5 text-blue-dark" />
-              <h3 className="text-base font-bold text-ink">Data & Statistics</h3>
+              <h3 className="text-base font-heading font-bold text-ink">Data & Statistics</h3>
             </div>
             <ul className="mt-3 space-y-2">
               {trend.dataPoints.map((point) => (
@@ -110,7 +110,7 @@ export function TrendDetailView({ trend, onClose }: TrendDetailProps) {
           <section className="mt-6">
             <div className="flex items-center gap-2">
               <Play className="h-5 w-5 text-lilac-dark" />
-              <h3 className="text-base font-bold text-ink">Example Reels</h3>
+              <h3 className="text-base font-heading font-bold text-ink">Example Reels</h3>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {trend.topExamples.map((example) => (
@@ -148,7 +148,7 @@ export function TrendDetailView({ trend, onClose }: TrendDetailProps) {
           <section className="mt-6">
             <div className="flex items-center gap-2">
               <Lightbulb className="h-5 w-5 text-amber-dark" />
-              <h3 className="text-base font-bold text-ink">How to Use This</h3>
+              <h3 className="text-base font-heading font-bold text-ink">How to Use This</h3>
             </div>
             <ol className="mt-3 space-y-2">
               {trend.howToUse.map((step, index) => (
@@ -159,7 +159,7 @@ export function TrendDetailView({ trend, onClose }: TrendDetailProps) {
                     !isPro && 'blur-sm select-none'
                   )}
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lilac/20 text-xs font-bold text-lilac-dark">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lilac-dark text-xs font-bold text-white shadow-sm">
                     {index + 1}
                   </span>
                   {step}
