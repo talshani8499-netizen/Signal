@@ -1,0 +1,17 @@
+export const COLORS = {
+  warmBg: '#FAF9F6',
+  card: '#FFFFFF',
+  darkCard: '#1E1B24',
+  ink: '#1E1B24',
+  inkLight: '#6B6375',
+  lilac: '#E9D5FF',
+  lilacDark: '#A855F7',
+  wavePurple: '#8b5cf6',
+  waveMagenta: '#d946ef',
+  waveOrange: '#f97316',
+  waveBlue: '#3b82f6',
+  winGreen: '#34C759',
+  failRed: '#FF3B30',
+  orbLilac: 'rgba(168, 85, 247, 0.1)',
+  orbPurple: 'rgba(139, 92, 246, 0.08)',
+} as const;

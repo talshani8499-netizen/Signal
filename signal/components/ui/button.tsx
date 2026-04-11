@@ -9,6 +9,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        brand:
+          "bg-brand text-white hover:bg-brand/90 active:bg-brand/80 transition-colors",
+        "brand-subtle":
+          "bg-brand-subtle text-brand hover:bg-brand-subtle/80 active:bg-brand-subtle/70 transition-colors",
+        "brand-ink":
+          "bg-ink text-warm-bg hover:bg-ink/90 active:bg-ink/80 transition-colors",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -31,6 +37,8 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        pill: "h-12 gap-2 rounded-full px-6 text-base font-semibold",
+        "pill-sm": "h-10 gap-1.5 rounded-full px-5 text-sm font-medium",
       },
     },
     defaultVariants: {
