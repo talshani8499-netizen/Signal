@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "motion-dev": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/home/user/motion-dev-mcp/dist/index.js"
+      ],
+      "env": {}
+    }
+  }
+}
